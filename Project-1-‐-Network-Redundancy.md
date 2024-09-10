@@ -12,3 +12,10 @@ Repeat for vyos02
 
 ![image](https://github.com/user-attachments/assets/df47879b-9efa-4302-9358-3e392fed61a5)
 
+# Configuring web01 (CentOS)
+
+![image](https://github.com/user-attachments/assets/2a7a5e63-d80f-43e5-920d-da921620458b)
+
+![image](https://github.com/user-attachments/assets/8f7f6f14-cf99-4863-98d8-b519f5fe10cf)
+
+# Configuring 
