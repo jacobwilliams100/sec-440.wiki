@@ -18,4 +18,4 @@ Repeat for vyos02
 
 ![image](https://github.com/user-attachments/assets/8f7f6f14-cf99-4863-98d8-b519f5fe10cf)
 
-# Configuring 
+# Configuring xubuntu-wan (xubuntu)
