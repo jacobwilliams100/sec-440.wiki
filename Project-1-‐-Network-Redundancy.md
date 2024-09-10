@@ -30,7 +30,28 @@ Repeat for vyos02
 
 # Setting up port forwarding on VyOS
 
+## Between LAN and WAN
+
+### inbound rule
+
 ```set nat source rule 10 description "lan to wan"```
-``````
-``````
-``````
+
+```set nat source rule 10 outbound-interface eth0```
+
+```set nat source rule 10 address 10.0.5.0/24```
+
+```set nat source rule 10 translation address masquerade```
+
+### outbound rule
+
+```set nat destination rule 20 description "wan to lan"```
+
+```set nat destination rule 20 inbound-interface eth0```
+
+```set nat destination rule 20 destination address
+
+## Between OPT and WAN
+
+### inbound rule
+
+### outbound rule
