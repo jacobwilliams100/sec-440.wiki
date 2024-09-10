@@ -27,3 +27,10 @@ Repeat for vyos02
 ![image](https://github.com/user-attachments/assets/1f371679-6111-4d2a-85c6-deabdce5948f)
 
 ![image](https://github.com/user-attachments/assets/aac09990-a566-47ef-b8d9-a81db24650a3)
+
+# Setting up port forwarding on VyOS
+
+```set nat source rule 10 description "lan to wan"```
+``````
+``````
+``````
