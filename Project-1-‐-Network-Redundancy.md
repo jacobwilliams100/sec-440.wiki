@@ -126,3 +126,55 @@ on vyos2...
 ```set high-availability vrrp group opt priority 100```
 
 This will give vyos priority in handling the virtual IP traffic when it is active. vyos2 will be used as a backup.
+
+# MFA for web01 SSH
+
+We will use google authenticator
+
+```sudo yum update```
+
+```sudo yum install epel-release -y```
+
+This will update the repo so it can find authenticator. Might take a while.
+
+```sudo yum install google-authenticator```
+
+```google-authenticator```
+
+time-based: yes
+
+Scan the QR code using the Google Authenticator mobile app on your phone to add it to authenticator
+
+![image](https://github.com/user-attachments/assets/9dfbf7eb-e5bb-4b5c-ab3d-f1f88eacbbc5)
+
+then enter the code it displays.
+
+update ~/.google_authenticator: yes
+
+multiple uses of the same authentication token: yes
+
+time-skew compensation: no
+
+rate-limiting: no
+
+Now we need to modify a configuration file.
+
+```sudo nano /etc/pam.d/sshd```
+
+add the following line to the bottom of the file, save and quit
+
+```auth required pam_google_authenticator.so```
+
+![image](https://github.com/user-attachments/assets/01fd248a-2183-4a02-8933-818112b6ce6f)
+
+one more
+
+```sudo nano /etc/ssh/sshd_config```
+
+comment out ```ChallengeResponseAuthentication no``` and uncomment out ```ChallengeResponseAuthentication yes``` then save and quit
+
+![image](https://github.com/user-attachments/assets/2dc1fa9e-9e17-4055-80b3-51f611674c90)
+
+systemctl restart sshd
+
+
