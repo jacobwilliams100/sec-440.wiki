@@ -44,14 +44,39 @@ Repeat for vyos02
 
 ### outbound rule
 
-```set nat destination rule 20 description "wan to lan"```
+For HTTP...
+
+```set nat destination rule 20 description "wan to lan on port 80"```
 
 ```set nat destination rule 20 inbound-interface eth0```
 
-```set nat destination rule 20 destination address
+```set nat destination rule 20 destination port 80```
 
-## Between OPT and WAN
+```set nat destination rule 20 protocol tcp```
 
-### inbound rule
+```set nat destination rule 20 translation address 10.0.5.100```
 
-### outbound rule
+```set nat destination rule 20 translation port 80```
+
+
+And for SSH...
+
+```set nat destination rule 30 description "WAN to SSH Web"```
+
+```set nat destination rule 30 inbound-interface eth0```
+
+```set nat destination rule 30 destination port 22```
+
+```set nat destination rule 30 protocol tcp```
+
+```set nat destination rule 30 translation address 10.0.5.100```
+
+```set nat destination rule 30 translation port 22```
+
+don't forget
+
+```commit```
+
+```save```
+
+# High Availability / VRRP
