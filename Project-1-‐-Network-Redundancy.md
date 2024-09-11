@@ -175,6 +175,7 @@ comment out ```ChallengeResponseAuthentication no``` and uncomment out ```Challe
 
 ![image](https://github.com/user-attachments/assets/2dc1fa9e-9e17-4055-80b3-51f611674c90)
 
-systemctl restart sshd
+```systemctl restart sshd```
 
+![image](https://github.com/user-attachments/assets/c7ca837a-0a18-4ece-b2f2-03fb6b6c7496)
 
