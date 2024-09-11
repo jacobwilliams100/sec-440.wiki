@@ -80,3 +80,29 @@ don't forget
 ```save```
 
 # High Availability / VRRP
+
+Repeat steps on vyos 1&2
+
+```configure```
+
+```set high-availability vrrp group wan vrid 10```
+
+```set high-availability vrrp group wan interface eth0```
+
+```set high-availability vrrp group wan address 10.0.17.107/24```
+
+```set high-availability vrrp group wan vrid 20```
+
+```set high-availability vrrp group wan interface eth1```
+
+```set high-availability vrrp group wan address 10.0.5.1/24```
+
+```set high-availability vrrp group wan vrid 30```
+
+```set high-availability vrrp group wan interface eth2```
+
+```set high-availability vrrp group wan address 10.0.6.1/24```
+
+```commit````
+
+```save```
