@@ -91,18 +91,38 @@ Repeat steps on vyos 1&2
 
 ```set high-availability vrrp group wan address 10.0.17.107/24```
 
-```set high-availability vrrp group wan vrid 20```
+```set high-availability vrrp group lan vrid 20```
 
-```set high-availability vrrp group wan interface eth1```
+```set high-availability vrrp group lan interface eth1```
 
-```set high-availability vrrp group wan address 10.0.5.1/24```
+```set high-availability vrrp group lan address 10.0.5.1/24```
 
-```set high-availability vrrp group wan vrid 30```
+```set high-availability vrrp group opt vrid 30```
 
-```set high-availability vrrp group wan interface eth2```
+```set high-availability vrrp group opt interface eth2```
 
-```set high-availability vrrp group wan address 10.0.6.1/24```
+```set high-availability vrrp group opt address 10.0.6.1/24```
 
-```commit````
+```commit```
 
 ```save```
+
+### priority
+
+on vyos1...
+
+```set high-availability vrrp group wan priority 200```
+
+```set high-availability vrrp group lan priority 200```
+
+```set high-availability vrrp group opt priority 200```
+
+on vyos2...
+
+```set high-availability vrrp group wan priority 100```
+
+```set high-availability vrrp group lan priority 100```
+
+```set high-availability vrrp group opt priority 100```
+
+This will give vyos priority in handling the virtual IP traffic when it is active. vyos2 will be used as a backup.
