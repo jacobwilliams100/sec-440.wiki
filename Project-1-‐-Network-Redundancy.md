@@ -1,4 +1,4 @@
-# Configuring VyOS
+# Configuring vyos01 and vyos02
 
 Plugging in interfaces
 ![image](https://github.com/user-attachments/assets/b7bf5693-29a1-4223-b1be-bb00bdb885d5)
