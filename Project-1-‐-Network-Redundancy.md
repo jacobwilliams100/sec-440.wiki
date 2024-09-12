@@ -8,6 +8,23 @@ Configuring hostname and IP addresses
 
 ![image](https://github.com/user-attachments/assets/0bc920eb-d55c-4362-b1fb-9be80000b4da)
 
+### DNS
+
+```set service dns forwarding allow-from 10.0.5.0/24```
+
+```set service dns forwarding listen-address 10.0.5.1```
+
+```set service dns forwarding listen-address 10.0.5.2```
+
+```set service dns forwarding listen-address 10.0.5.3```
+
+Your dns settings should look like this
+
+```show service dns```
+
+![image](https://github.com/user-attachments/assets/e08732f5-0195-4888-b198-1bfac9ed4103)
+
+
 Repeat for vyos02
 
 ![image](https://github.com/user-attachments/assets/df47879b-9efa-4302-9358-3e392fed61a5)
