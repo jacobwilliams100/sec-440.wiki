@@ -8,7 +8,9 @@ Configuring hostname and IP addresses
 
 ![image](https://github.com/user-attachments/assets/0bc920eb-d55c-4362-b1fb-9be80000b4da)
 
-### DNS
+repeat settings across vyos1&2
+
+### DNS on vyos
 
 ```set service dns forwarding allow-from 10.0.5.0/24```
 
@@ -24,14 +26,13 @@ Your dns settings should look like this
 
 ![image](https://github.com/user-attachments/assets/e08732f5-0195-4888-b198-1bfac9ed4103)
 
-
 Repeat for vyos02
 
 ![image](https://github.com/user-attachments/assets/df47879b-9efa-4302-9358-3e392fed61a5)
 
 # Configuring web01 (CentOS)
 
-Plugging in interface
+Plugging in Interface
 
 ![image](https://github.com/user-attachments/assets/2a7a5e63-d80f-43e5-920d-da921620458b)
 
@@ -60,7 +61,7 @@ Setting up provisional web server
 ```systemctl enable httpd```
 
 
-open ports in firewall
+Open ports in firewall
 
 ```firewall-cmd --zone=public --add-port=80/tcp```
 
@@ -129,7 +130,7 @@ And for SSH...
 
 ```set nat destination rule 30 translation port 22```
 
-don't forget
+Don't forget
 
 ```commit```
 
@@ -144,8 +145,6 @@ This is what your nat rules page should look like
 ![image](https://github.com/user-attachments/assets/de070970-ea55-46a2-8e78-884ef48e68d6)
 
 # High Availability / VRRP
-
-Repeat steps on vyos 1&2
 
 ```configure```
 
@@ -170,6 +169,8 @@ Repeat steps on vyos 1&2
 ```commit```
 
 ```save```
+
+Repeat steps on vyos 1&2
 
 ### priority
 
@@ -199,7 +200,7 @@ this is what your vrrp settings should look like:
 
 # MFA for web01 SSH
 
-We will use google authenticator
+We will use google Authenticator
 
 ```sudo yum update```
 
@@ -237,7 +238,7 @@ add the following line to the bottom of the file, save and quit
 
 ![image](https://github.com/user-attachments/assets/01fd248a-2183-4a02-8933-818112b6ce6f)
 
-one more
+We must edit one more configuration file.
 
 ```sudo nano /etc/ssh/sshd_config```
 
@@ -249,9 +250,13 @@ change PermitRootLogon to no
 
 ![image](https://github.com/user-attachments/assets/0b9817fe-f773-4f5c-b404-f0a7ece1465e)
 
-then save and quit
+Then save and quit
 
 ```systemctl restart sshd```
 
 ![image](https://github.com/user-attachments/assets/c7ca837a-0a18-4ece-b2f2-03fb6b6c7496)
+
+# Reflection
+
+This 
 
