@@ -89,7 +89,7 @@ Plugging in interface
 
 ## Between LAN and WAN
 
-### inbound rule
+### Inbound Rule
 
 ```set nat source rule 10 description "lan to wan"```
 
@@ -99,7 +99,7 @@ Plugging in interface
 
 ```set nat source rule 10 translation address masquerade```
 
-### outbound rule
+### Outbound Rule
 
 For HTTP...
 
