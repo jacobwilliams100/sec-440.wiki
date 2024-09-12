@@ -14,6 +14,8 @@ Repeat for vyos02
 
 # Configuring web01 (CentOS)
 
+Plugging in interface
+
 ![image](https://github.com/user-attachments/assets/2a7a5e63-d80f-43e5-920d-da921620458b)
 
 ![image](https://github.com/user-attachments/assets/8f7f6f14-cf99-4863-98d8-b519f5fe10cf)
@@ -23,6 +25,8 @@ Repeat for vyos02
 ![image](https://github.com/user-attachments/assets/ca97442d-02cb-4af2-bd7d-18e44d69f631)
 
 # Configuring xubuntu-lan (xubuntu)
+
+Plugging in interface
 
 ![image](https://github.com/user-attachments/assets/1f371679-6111-4d2a-85c6-deabdce5948f)
 
@@ -79,6 +83,14 @@ don't forget
 
 ```save```
 
+This is what your nat rules page should look like
+
+```show nat```
+
+![image](https://github.com/user-attachments/assets/313919da-3632-4c08-8d9b-81bd17557520)
+
+![image](https://github.com/user-attachments/assets/de070970-ea55-46a2-8e78-884ef48e68d6)
+
 # High Availability / VRRP
 
 Repeat steps on vyos 1&2
@@ -126,6 +138,12 @@ on vyos2...
 ```set high-availability vrrp group opt priority 100```
 
 This will give vyos priority in handling the virtual IP traffic when it is active. vyos2 will be used as a backup.
+
+this is what your vrrp settings should look like:
+
+```show high-availability```
+
+![image](https://github.com/user-attachments/assets/7d475879-04de-45fd-9653-d22b154f6956)
 
 # MFA for web01 SSH
 
