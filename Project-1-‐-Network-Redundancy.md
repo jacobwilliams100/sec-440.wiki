@@ -215,7 +215,7 @@ time-based: yes
 
 Scan the QR code using the Google Authenticator mobile app on your phone to add it to authenticator
 
-![image](https://github.com/user-attachments/assets/9dfbf7eb-e5bb-4b5c-ab3d-f1f88eacbbc5)
+![image](https://github.com/user-attachments/assets/522c277c-bb1b-48d1-a058-053a05a34386)
 
 then enter the code it displays.
 
@@ -241,9 +241,15 @@ one more
 
 ```sudo nano /etc/ssh/sshd_config```
 
-comment out ```ChallengeResponseAuthentication no``` and uncomment out ```ChallengeResponseAuthentication yes``` then save and quit
+comment out ```ChallengeResponseAuthentication no``` and uncomment out ```ChallengeResponseAuthentication yes``` 
 
 ![image](https://github.com/user-attachments/assets/2dc1fa9e-9e17-4055-80b3-51f611674c90)
+
+change PermitRootLogon to no
+
+![image](https://github.com/user-attachments/assets/0b9817fe-f773-4f5c-b404-f0a7ece1465e)
+
+then save and quit
 
 ```systemctl restart sshd```
 
