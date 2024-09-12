@@ -172,7 +172,7 @@ This is what your nat rules page should look like
 
 Repeat steps on vyos 1&2
 
-### priority
+### Priority
 
 on vyos1...
 
@@ -258,5 +258,5 @@ Then save and quit
 
 # Reflection
 
-This 
+This project was really challenging for me. Because I am taking this course without taking SEC-350 first, there are a lot of gaps in my knowledge. I had never touched VyOS before, and had to learn everything about that system from scratch. Professor Ali's assistance was essential in setting up port forwarding because I could not even figure out where to start with that. But once I got the first few pieces working, everything else started to make more sense and I found it easier to figure out subsequent parts like VRRP and Priority. Google Authenticator caused me some trouble too, but I figured it out with a bit of troubleshooting and asking classmates questions. Despite the difficulties, I learned an enormous amount from completing this project, and I feel more confident going into the next project.
 
