@@ -35,7 +35,42 @@ Plugging in interface
 
 ![image](https://github.com/user-attachments/assets/2a7a5e63-d80f-43e5-920d-da921620458b)
 
+Setting up IP
+
 ![image](https://github.com/user-attachments/assets/8f7f6f14-cf99-4863-98d8-b519f5fe10cf)
+
+make new sudo user:
+
+```sudo adduser jake```
+
+```sudo passwd jake```
+
+```sudo usermod -aG wheel jake```
+
+```su jake```
+
+Setting up provisional web server
+
+```sudo yum update```
+
+```sudo yum install httpd```
+
+```systemctl start httpd```
+
+```systemctl enable httpd```
+
+
+open ports in firewall
+
+```firewall-cmd --zone=public --add-port=80/tcp```
+
+```firewall-cmd --zone=public --add-port=22/tcp``` (for SSH)
+
+```systemctl restart httpd```
+
+```systemctl status httpd```
+
+![image](https://github.com/user-attachments/assets/aa955626-c27d-443c-9fcc-0ef1a09728f4)
 
 # Configuring xubuntu-wan (xubuntu)
 
