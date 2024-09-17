@@ -8,9 +8,26 @@ no nmtui, so we must do this manually.
 
 ```sudo nano /etc/netplan/00-installer-config.yaml```
 
-![image](https://github.com/user-attachments/assets/ca840227-2ae3-4a7f-b8bd-f7a50d01e1db)
+![image](https://github.com/user-attachments/assets/16e38d7b-755e-412b-b318-603da79acf84)
+
+```sudo netplan apply``` to activate configuration
 
 # Initial setup of web02
+
+Luckily we can use ```nmtui``` to config IP
+
+![image](https://github.com/user-attachments/assets/e11feef9-4797-4142-957e-cd568cb10990)
+
+### Setting up simple web server
+
+```yum install httpd```
+
+```systemctl start httpd```
+
+```systemctl enable httpd```
+
+```firewall-cmd --zone=public --add-port=80/tcp```
+
 
 # Adding vyos config for OPT network
 
@@ -26,5 +43,20 @@ no nmtui, so we must do this manually.
 
 This will allow ha1+2 to get online.
 
+# HAProxy on ha1 and ha2
+
+You will need to update first
+
+```sudo apt update```
+
+```sudo apt install haproxy```
+
+Now we must configure it
+
+```sudo nano /etc/haproxy/haproxy.cfg```
+
+and add the lines shown here to the bottom of the file
+
+![image](https://github.com/user-attachments/assets/638cf0ce-6dcf-4a57-8857-a6ee84c468aa)
 
 
