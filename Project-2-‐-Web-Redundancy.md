@@ -43,6 +43,12 @@ Luckily we can use ```nmtui``` to config IP
 
 This will allow ha1+2 to get online.
 
+### Changing nat rule to point towards vrrp
+
+```set nat destination rule 20 destination address 10.0.17.107```
+
+```set nat destination rule 20 translation address 10.0.6.10```
+
 # HAProxy on ha1 and ha2
 
 You will need to update first
