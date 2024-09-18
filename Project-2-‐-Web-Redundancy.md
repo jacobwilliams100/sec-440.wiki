@@ -99,7 +99,7 @@ Luckily we can use ```nmtui``` to config IP
 ```firewall-cmd --zone=public --add-port=80/tcp```
 
 
-# Adding vyos config for OPT network
+# VyOS adjustments
 
 ### Inbound Rule (opt to wan)
 
