@@ -1,3 +1,30 @@
+# Project Plan
+
+### vyos1&2
+* DNS for opt network
+* New nat rule (opt to wan)
+* Adjust inbound wan http rule to point towards opt
+
+
+### ha1/ha2
+* Set network adapter in vcenter
+* Network setup (need to do manually with netplan)
+* haproxy
+** Install, start, enable
+Configure
+keepalived
+Install, start, enable
+Configure
+web01
+Create index.html for apache
+web02
+Set network adapter in vcenter
+Network setup (nmtui)
+Install, start, enable apache
+Create firewall rule
+Create index.html for apache
+
+
 # Initial setup of ha1 and ha2
 
 ![image](https://github.com/user-attachments/assets/abe63349-48fe-40e0-b627-2971b4c16026)
