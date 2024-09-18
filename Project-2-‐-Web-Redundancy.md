@@ -31,7 +31,7 @@
 
 ![image](https://github.com/user-attachments/assets/abe63349-48fe-40e0-b627-2971b4c16026)
 
-### Network Setup
+## Network Setup
 
 no nmtui, so we must do this manually.
 
@@ -41,7 +41,7 @@ no nmtui, so we must do this manually.
 
 ```sudo netplan apply``` to activate configuration
 
-# HAProxy on ha1 and ha2
+## HAProxy on ha1 and ha2
 
 You will need to update first
 
@@ -55,7 +55,9 @@ Now we must configure it
 
 and add the lines shown here to the bottom of the file
 
-![image](https://github.com/user-attachments/assets/638cf0ce-6dcf-4a57-8857-a6ee84c468aa)
+![image](https://github.com/user-attachments/assets/cd283d1c-a74a-4f3f-9062-15487bc68554)
+
+(same on ha1 and ha2)
 
 Then we must turn it on.
 
@@ -65,7 +67,13 @@ and add the line ```ENABLED=1``` at the bottom, save and quit
 
 ![image](https://github.com/user-attachments/assets/d34efe12-ec7e-462e-9c2f-485d084ffe43)
 
-Once you do this, restart the HAProxy service with ```systemctl restart haproxy```
+Once you do this, start and enable the HAProxy service with 
+
+```systemctl start haproxy```
+
+```systemctl enable haproxy```
+
+```systemctl restart haproxy```
 
 
 ## KeepAlive on ha1 and ha2
