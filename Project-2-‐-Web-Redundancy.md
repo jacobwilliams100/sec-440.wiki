@@ -11,11 +11,12 @@
 * Network setup (need to do manually with netplan)
 * haproxy
 ** Install, start, enable
-Configure
-keepalived
-Install, start, enable
-Configure
-web01
+** Configure
+* keepalived
+** Install, start, enable
+** Configure
+
+### web01
 Create index.html for apache
 web02
 Set network adapter in vcenter
