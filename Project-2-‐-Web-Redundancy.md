@@ -78,11 +78,11 @@ Once you do this, start and enable the HAProxy service with
 
 ## KeepAlive on ha1 and ha2
 
-```sudo apt g```
+```sudo apt-get install keepalived```
 
 ```sudo nano /etc/keepalived/keepalived.conf```
 
-## Initial setup of web02
+# Setup of web02
 
 Luckily we can use ```nmtui``` to config IP
 
@@ -118,4 +118,8 @@ This will allow ha1+2 to get online.
 ```set nat destination rule 20 destination address 10.0.17.107```
 
 ```set nat destination rule 20 translation address 10.0.6.10```
+
+# Reflection
+
+This lab went significantly smoother than the last one. I am gaining proficiency with VyOS
 
