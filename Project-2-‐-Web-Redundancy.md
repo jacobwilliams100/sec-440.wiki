@@ -17,13 +17,14 @@
   * Configure
 
 ### web01
-Create index.html for apache
-web02
-Set network adapter in vcenter
-Network setup (nmtui)
-Install, start, enable apache
-Create firewall rule
-Create index.html for apache
+* Create index.html for apache
+
+### web02
+* Set network adapter in vcenter
+* Network setup (nmtui)
+* Install, start, enable apache
+* Create firewall rule
+* Create index.html for apache
 
 
 # Initial setup of ha1 and ha2
