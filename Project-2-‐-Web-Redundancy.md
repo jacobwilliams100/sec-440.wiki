@@ -41,7 +41,40 @@ no nmtui, so we must do this manually.
 
 ```sudo netplan apply``` to activate configuration
 
-# Initial setup of web02
+# HAProxy on ha1 and ha2
+
+You will need to update first
+
+```sudo apt update```
+
+```sudo apt install haproxy```
+
+Now we must configure it
+
+```sudo nano /etc/haproxy/haproxy.cfg```
+
+and add the lines shown here to the bottom of the file
+
+![image](https://github.com/user-attachments/assets/638cf0ce-6dcf-4a57-8857-a6ee84c468aa)
+
+Then we must turn it on.
+
+```sudo nano /etc/default/haproxy```
+
+and add the line ```ENABLED=1``` at the bottom, save and quit
+
+![image](https://github.com/user-attachments/assets/d34efe12-ec7e-462e-9c2f-485d084ffe43)
+
+Once you do this, restart the HAProxy service with ```systemctl restart haproxy```
+
+
+## KeepAlive on ha1 and ha2
+
+```sudo apt g```
+
+```sudo nano /etc/keepalived/keepalived.conf```
+
+## Initial setup of web02
 
 Luckily we can use ```nmtui``` to config IP
 
@@ -78,35 +111,3 @@ This will allow ha1+2 to get online.
 
 ```set nat destination rule 20 translation address 10.0.6.10```
 
-# HAProxy on ha1 and ha2
-
-You will need to update first
-
-```sudo apt update```
-
-```sudo apt install haproxy```
-
-Now we must configure it
-
-```sudo nano /etc/haproxy/haproxy.cfg```
-
-and add the lines shown here to the bottom of the file
-
-![image](https://github.com/user-attachments/assets/638cf0ce-6dcf-4a57-8857-a6ee84c468aa)
-
-Then we must turn it on.
-
-```sudo nano /etc/default/haproxy```
-
-and add the line ```ENABLED=1``` at the bottom, save and quit
-
-![image](https://github.com/user-attachments/assets/d34efe12-ec7e-462e-9c2f-485d084ffe43)
-
-Once you do this, restart the HAProxy service with ```systemctl restart haproxy```
-
-
-# KeepAlive on ha1 and ha2
-
-```sudo apt g```
-
-```sudo nano /etc/keepalived/keepalived.conf```
