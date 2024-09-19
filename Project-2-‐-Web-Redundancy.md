@@ -26,6 +26,25 @@
 * Create firewall rule
 * Create index.html for apache
 
+# VyOS adjustments
+
+### Inbound Rule (opt to wan)
+
+```set nat source rule 40 description "opt to wan"```
+
+```set nat source rule 40 outbound-interface eth0```
+
+```set nat source rule 40 source address 10.0.6.0/24```
+
+```set nat source rule 40 translation address masquerade```
+
+This will allow ha1+2 to get online.
+
+### Changing nat rule to point towards vrrp
+
+```set nat destination rule 20 destination address 10.0.17.107```
+
+```set nat destination rule 20 translation address 10.0.6.10```
 
 # Initial setup of ha1 and ha2
 
@@ -97,27 +116,6 @@ Luckily we can use ```nmtui``` to config IP
 ```systemctl enable httpd```
 
 ```firewall-cmd --zone=public --add-port=80/tcp```
-
-
-# VyOS adjustments
-
-### Inbound Rule (opt to wan)
-
-```set nat source rule 40 description "opt to wan"```
-
-```set nat source rule 40 outbound-interface eth0```
-
-```set nat source rule 40 source address 10.0.6.0/24```
-
-```set nat source rule 40 translation address masquerade```
-
-This will allow ha1+2 to get online.
-
-### Changing nat rule to point towards vrrp
-
-```set nat destination rule 20 destination address 10.0.17.107```
-
-```set nat destination rule 20 translation address 10.0.6.10```
 
 # Reflection
 
