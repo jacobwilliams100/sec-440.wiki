@@ -97,9 +97,17 @@ Once you do this, start and enable the HAProxy service with
 
 ## KeepAlive on ha1 and ha2
 
+https://tecadmin.net/setup-ip-failover-on-ubuntu-with-keepalived/
+
 ```sudo apt-get install keepalived```
 
 ```sudo nano /etc/keepalived/keepalived.conf```
+
+Configuration on ha1
+![image](https://github.com/user-attachments/assets/d4d8fdc3-0dc7-4cc5-ae98-18654384e6e0)
+
+Configuration on ha2
+![image](https://github.com/user-attachments/assets/cc8d2cc6-45be-4603-ab7c-58a3efcbb82c)
 
 # Setup of web02 + adjustment to web01
 
