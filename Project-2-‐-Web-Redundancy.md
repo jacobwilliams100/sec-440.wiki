@@ -62,6 +62,8 @@ no nmtui, so we must do this manually.
 
 ## HAProxy on ha1 and ha2
 
+We use HAProxy to balance load between web01 and web02. Normally it will distribute requests evenly between the two. But if one fails, 100% of requests will go to the other, to retain service.
+
 You will need to update first
 
 ```sudo apt update```
@@ -95,7 +97,9 @@ Once you do this, start and enable the HAProxy service with
 ```systemctl restart haproxy```
 
 
-## KeepAlive on ha1 and ha2
+## KeepAlived on ha1 and ha2
+
+We use KeepAlived to implement high availability for the proxies themselves. If one fails, the other will resume service (seamlessly!)
 
 https://tecadmin.net/setup-ip-failover-on-ubuntu-with-keepalived/
 
@@ -108,6 +112,12 @@ Configuration on ha1
 
 Configuration on ha2
 ![image](https://github.com/user-attachments/assets/cc8d2cc6-45be-4603-ab7c-58a3efcbb82c)
+
+start and enable haproxy with
+
+```sudo systemctl start keepalived```
+
+```sudo systemctl enable keepalived```
 
 # Setup of web02 + adjustment to web01
 
