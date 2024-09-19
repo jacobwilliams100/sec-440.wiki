@@ -46,7 +46,7 @@ This will allow ha1+2 to get online.
 
 ```set nat destination rule 20 translation address 10.0.6.10```
 
-# Initial setup of ha1 and ha2
+# Setup of ha1 and ha2
 
 ![image](https://github.com/user-attachments/assets/abe63349-48fe-40e0-b627-2971b4c16026)
 
@@ -101,7 +101,7 @@ Once you do this, start and enable the HAProxy service with
 
 ```sudo nano /etc/keepalived/keepalived.conf```
 
-# Setup of web02
+# Setup of web02 + adjustment to web01
 
 Luckily we can use ```nmtui``` to config IP
 
@@ -116,6 +116,16 @@ Luckily we can use ```nmtui``` to config IP
 ```systemctl enable httpd```
 
 ```firewall-cmd --zone=public --add-port=80/tcp```
+
+### Creating index page (do this on web01 too!)
+
+```nano /var/www/html/index.html```
+
+index.html on web01...
+![image](https://github.com/user-attachments/assets/c4811f1b-4aa6-413a-9363-5e7ece928ead)
+
+on web02...
+![image](https://github.com/user-attachments/assets/13ffa870-93f4-46d9-aef6-a7274e4c23e1)
 
 # Reflection
 
