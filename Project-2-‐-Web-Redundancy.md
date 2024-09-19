@@ -62,6 +62,8 @@ no nmtui, so we must do this manually.
 
 ## HAProxy on ha1 and ha2
 
+https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/frontends/
+
 We use HAProxy to balance load between web01 and web02. Normally it will distribute requests evenly between the two. But if one fails, 100% of requests will go to the other, to retain service.
 
 You will need to update first
@@ -147,5 +149,5 @@ on web02...
 
 # Reflection
 
-This lab went significantly smoother than the last one. I am gaining proficiency with VyOS
+This lab went significantly smoother than the last one. I am gaining proficiency with VyOS, so the adjustments to DNS and NAT were easy. HAProxy was pretty straightforward to configure. KeepAlived was a little more involved. I was familiar with both types of service on a conceptual level because I have worked with high availability and fault tolerance on AWS, but it was certainly interesting to see how they work on a less abstract level. The issue I ran into both was that I forgot to turn them on with systemctl. It's somethign to remember for the future any time I install a new program on Linux. The initial config for the new machines was no issue, I've done that enough times.
 
