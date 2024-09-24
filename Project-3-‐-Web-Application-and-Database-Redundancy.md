@@ -9,6 +9,12 @@ Edit configuration manually with ```sudo nano /etc/netplan/00-installer-config.y
 
 and apply with ```sudo netplan apply```
 
+Install MariaDB with ```sudo apt update``` and ```sudo apt install mariadb-server```
+
+and Configure as Galera cluster 
+
+https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mariadb-on-centos-7-servers
+
 
 
 repeat for u2 and u3.
