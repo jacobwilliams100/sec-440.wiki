@@ -9,3 +9,6 @@ Edit configuration manually with ```sudo nano /etc/netplan/00-installer-config.y
 
 and apply with ```sudo netplan apply```
 
+
+
+repeat for u2 and u3.
