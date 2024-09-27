@@ -13,8 +13,14 @@ Install MariaDB with ```sudo apt update``` and ```sudo apt install mariadb-serve
 
 and Configure as Galera cluster 
 
-https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mariadb-on-centos-7-servers
+https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
 
+```sudo nano /etc/mysql/mariadb.conf.d/60-galera.cnf```
 
+We will edit the file in some major ways for the setup we want to accomplish.
 
-repeat for u2 and u3.
+![image](https://github.com/user-attachments/assets/1ef76dc3-bd02-4fcc-aa9b-21322d5daad5)
+
+![image](https://github.com/user-attachments/assets/72ab8691-b195-41cc-8809-2262ed0adbe9)
+
+repeat for u2 and u3. Make sure to adjust the IP values for each box.
