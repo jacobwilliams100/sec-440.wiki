@@ -1,4 +1,6 @@
-# u1-3 Setup
+# Part 1: Database Redundancy
+
+## u1-3 Setup
 
 Connect adapter to LAN Network
 ![{0C6C9104-A931-40DD-A17A-EFC382DD59BD}](https://github.com/user-attachments/assets/14b1ea61-8f85-4316-b6eb-3dddac9e95f9)
@@ -38,12 +40,31 @@ Open necessary ufw ports with ```sudo ufw allow 3306,4444,4567,4568/tcp```
 
 ```sudo ufw enable```
 
-Start up the galera cluster with
-
-```sudo galera_new_cluster```
-
-and now you may enable mariadb again with ```sudo sytemctl start mariadb```
 
 Repeat  config for u2 and u3. Make sure to adjust the IP values for each box.
+
+### Turning on the cluster and Testing
+
+on u1 ONLY:
+
+run ```sudo galera_new_cluster```
+
+and turn MariaDB back on with ```sudo systemctl start MariaDB```
+
+Wait a minute, and turn MariaDB on on u2&3.
+
+It should be working now. Test the cluster on u1 with ```sudo mysql -u root -p```
+
+and enter the query ```SHOW STATUS LIKE 'wsrep_cluster_size';```
+
+and ```SHOW STATUS LIKE 'wsrep_cluster_status';'''
+
+The results should look like this on the primary (u1 for now)
+
+![image](https://github.com/user-attachments/assets/68909893-2c63-4d43-a832-28ee97eb74bd)
+
+If it doesn't work, start by rebooting every machine and restarting the cluster
+
+## Further Configuration
 
 
