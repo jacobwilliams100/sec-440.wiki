@@ -11,6 +11,8 @@ and apply with ```sudo netplan apply```
 
 Install MariaDB with ```sudo apt update``` and ```sudo apt install mariadb-server```
 
+Now shut it down while we configure it, do ```sudo systemctl stop mariadb```
+
 and Configure as Galera cluster 
 
 https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
