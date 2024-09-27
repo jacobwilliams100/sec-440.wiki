@@ -25,4 +25,10 @@ We will edit the file in some major ways for the setup we want to accomplish.
 
 ![image](https://github.com/user-attachments/assets/72ab8691-b195-41cc-8809-2262ed0adbe9)
 
+Open necessary ufw ports with ```sudo ufw allow 3306,4444,4567,4568/tcp```
+
+```sudo ufw allow 4567/udp```
+
+```sudo ufw enable```
+
 repeat for u2 and u3. Make sure to adjust the IP values for each box.
