@@ -115,14 +115,104 @@ web01/02 should now be able to log into the galera cluster using the opt VRRP an
 
 ## Bookstack implementation
 
-I will be implementing Bookstack, a wiki platform.
+I will be implementing MediaWiki, a wiki platform.
 
-Creating bookstack database and granting permissions on u1
+Creating mediawiki database and granting permissions on u1
 
-![image](https://github.com/user-attachments/assets/c3c4125a-c433-4521-a5ee-1fc70fd73a12)
+Since I could not figure out how to install a newer version of PHP on CentOS 7, we will use a slightly older version of MediaWiki (version 1.34) that supports PHP 7.2.
 
-Installing updated version of PHP on web01+web02 (Bookstack requires PHP 7.3 or higher)
+### Pre-setup configuration
 
+start with ```sudo yum update -y```
 
+install required dependencies with:
 
-Installing PHP
+```sudo yum install php-xml php-mbstring php-intl php-json php-zip php-gd -y```
+
+```systemctl restart httpd```
+
+![image](https://github.com/user-attachments/assets/778384a7-a09d-4b9c-8909-cf5ccffc69d0)
+
+### Installing MediaWiki Proper
+
+install wget
+
+```sudo yum install wget -y```
+
+We need to download this old version manually
+
+```cd /var/www/html```
+
+```sudo wget https://releases.wikimedia.org/mediawiki/1.34/mediawiki-1.34.0.tar.gz```
+
+![image](https://github.com/user-attachments/assets/764f5fb5-ca8b-4d67-b108-e67f0e66691b)
+
+```sudo tar -xvzf mediawiki-1.34.0.tar.gz```
+
+```sudo mv mediawiki-1.34.0 mediawiki```
+
+```sudo chown -R apache:apache mediawiki```
+
+### Apache settings
+
+We need to create a config file for mediawiki to make it work properly
+
+```sudo nano /etc/httpd/conf.d/mediawiki.conf```
+
+and add these lines
+
+We must edit another config file as well.
+
+```sudo nano /etc/httpd/conf/httpd.conf```
+
+and change this line from "None" to "All"
+
+![image](https://github.com/user-attachments/assets/7625809f-f30f-4dc5-b8d2-580dc30518ea)
+
+![image](https://github.com/user-attachments/assets/4c1ec145-0935-4f3d-b0db-ea904a3ef223)
+
+and restart apache once more for good measure
+
+```systemctl restart httpd```
+
+### MediaWiki Installer
+
+on xubuntu-wan, use the browser to navigate to 10.0.5.100 (or 10.0.5.101 for web02, we need to do both.)
+
+![image](https://github.com/user-attachments/assets/5468b3cc-dc1f-4e79-b31d-80462f13aff4)
+
+We will use the browser to complete the installation. For expediency's sake, we will keep most settings default.
+
+The databse step is very important. 
+
+Set the database host to 10.0.6.10 (the HAProxy for the Galera Cluster)
+
+Set the database name to mediawiki (we configured this on u1)
+
+No need for Database table prefix
+
+username and password should be the remote user added for the mediawiki databse on u1
+
+![image](https://github.com/user-attachments/assets/2de9a78b-0952-4851-83ba-dcba0bd5492a)
+
+Make sure you set a name, root account, and password
+
+![image](https://github.com/user-attachments/assets/8d29b2a1-ba4e-4069-9596-e8f9c462513e)
+
+Finishing installation will give you the file: ```LocalSettings.php```
+
+Move it to the respective web host using scp:
+
+![image](https://github.com/user-attachments/assets/69ee0d92-f224-48ec-8bf4-12e7fc5be500)
+
+and back on the web server, make sure to rename the file if it is called anything other than LocalSettings.php
+
+make apache the owner of LocalSettings.php with
+
+```sudo chown apache:apache /var/www/html/mediawiki/LocalSettings.php```
+
+and adjust SELinux policy with
+
+```sudo chcon -R -t httpd_sys_rw_content_t /var/www/html/mediawiki```
+
+![image](https://github.com/user-attachments/assets/2e9e2ff5-b6cc-4096-807a-bb659d4d3b36)
