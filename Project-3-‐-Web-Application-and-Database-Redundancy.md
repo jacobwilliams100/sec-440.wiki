@@ -108,3 +108,21 @@ Installing PHP
 Installing MariaDB Client
 
 ```sudo yum install mariadb```
+
+web01/02 should now be able to log into the galera cluster using the opt VRRP and the remote user we created previously.
+
+![image](https://github.com/user-attachments/assets/0c111afe-7735-49a3-9b29-729dd0533c12)
+
+## Bookstack implementation
+
+I will be implementing Bookstack, a wiki platform.
+
+Creating bookstack database and granting permissions on u1
+
+![image](https://github.com/user-attachments/assets/c3c4125a-c433-4521-a5ee-1fc70fd73a12)
+
+Installing updated version of PHP on web01+web02 (Bookstack requires PHP 7.3 or higher)
+
+
+
+Installing PHP
