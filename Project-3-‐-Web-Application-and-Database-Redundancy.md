@@ -65,6 +65,46 @@ The results should look like this on the primary (u1 for now)
 
 If it doesn't work, start by rebooting every machine and restarting the cluster
 
-## Further Configuration
+## secure-installation
 
+Now we can do ```sudo mariadb-secure-installation``` (u1 only) to set up security for the database
 
+![image](https://github.com/user-attachments/assets/2b129398-48bb-4c27-84fd-c3339643c35d)
+
+## haproxy for MariaDB
+
+Perform these steps on ha1+ha2
+
+```sudo nano /etc/haproxy/haproxy.cfg```
+
+and add these lines:
+
+![image](https://github.com/user-attachments/assets/7f3c0ee5-c21a-4e4f-80a7-0dab11587255)
+
+then ```systemctl restart haproxy``` on both
+
+### Testing from lan
+
+![image](https://github.com/user-attachments/assets/af5cb3c5-1f85-402e-901d-39e40162cc1d)
+
+# Part 2: Tiered Web Application
+
+## web1&2
+
+Update SELinux policy with
+
+```setsebool -P httpd_can_network_connect_db on```
+
+![image](https://github.com/user-attachments/assets/aba1000c-7531-4fb5-97bb-0b627285d831)
+
+Installing PHP
+
+```sudo yum install php``` 
+
+```sudo yum install php-mysqlnd```
+
+```sudo systemctl restart httpd.service```
+
+Installing MariaDB Client
+
+```sudo yum install mariadb```
