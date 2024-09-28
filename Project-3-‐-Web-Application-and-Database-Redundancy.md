@@ -79,7 +79,7 @@ Perform these steps on ha1+ha2
 
 and add these lines:
 
-![image](https://github.com/user-attachments/assets/7f3c0ee5-c21a-4e4f-80a7-0dab11587255)
+![image](https://github.com/user-attachments/assets/466d714a-eafc-41ef-8225-35d00dd9b234)
 
 then ```systemctl restart haproxy``` on both
 
