@@ -18,7 +18,7 @@ Using a self-signed certificate (since this is not a public-facing environment),
 
 https://nordvpn.com/blog/ip-spoofing/
 
-# Problem 3: Security vulnerabilities with MediaWiki 1.34 (deprecated)
+# Problem 3: Security vulnerabilities with MediaWiki 1.34 (Old Version)
 
 During setup, I had a very difficult time upgrading my web servers PHP version past 7.2, which was required for the newest version of MediaWiki (1.42). I spent so long on this task that I eventually gave up and chose a workaround, which was choosing an older MediaWiki version that runs on PHP 7.2. While this version functions, it has several glaring vulnerabilities that "allow an attacker to leak page contents from private wikis and bypass edit permissions" (Medawiki 2021-12 security release/FAQ)
 
