@@ -89,6 +89,8 @@ then ```systemctl restart haproxy``` on both
 
 # Part 2: Tiered Web Application
 
+## Database and Remote User for application
+
 ## web1&2
 
 Update SELinux policy with
@@ -109,7 +111,7 @@ Installing MariaDB Client
 
 ```sudo yum install mariadb```
 
-web01/02 should now be able to log into the galera cluster using the opt VRRP and the remote user we created previously.
+web01/02 should now be able to log into the galera cluster using the opt VRRP and the remote user we will create in the next step.
 
 ![image](https://github.com/user-attachments/assets/0c111afe-7735-49a3-9b29-729dd0533c12)
 
@@ -118,6 +120,24 @@ web01/02 should now be able to log into the galera cluster using the opt VRRP an
 I will be implementing MediaWiki, a wiki platform.
 
 Creating mediawiki database and granting permissions on u1
+
+On u1, access mariadb terminal with
+
+```mysql -u root -p```
+
+Create a database for the MediaWiki
+
+```CREATE DATABASE mediawiki;```
+
+```CREATE USER 'remote'@'%' IDENTIFIED BY 'password';```
+
+The % means connections will be allowed from all IP addresses, since there will be 2 mediawiki servers
+
+```GRANT ALL PRIVILEGES ON mediawiki.* TO 'renite'@'%';```
+
+```FLUSH PRIVILEGES;```
+
+```EXIT;```
 
 Since I could not figure out how to install a newer version of PHP on CentOS 7, we will use a slightly older version of MediaWiki (version 1.34) that supports PHP 7.2.
 
