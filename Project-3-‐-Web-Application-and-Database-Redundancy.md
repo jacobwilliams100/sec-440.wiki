@@ -244,3 +244,14 @@ Lastly, since we will be using this through the VRRP and HAProxies, we must modi
 ![image](https://github.com/user-attachments/assets/26844ac9-f8db-42ae-8e78-b1a248aaeda8)
 
 and change this line to ```http://10.0.17.107```
+
+and restart apache once more for good measure
+
+```systemctl restart httpd```
+
+### Testing
+
+To test access, go on xubuntu-WAN and open a web browser
+
+connect to the virtual IP at ```http://10.0.17.107/mediawiki```
+
