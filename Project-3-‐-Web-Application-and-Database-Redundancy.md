@@ -236,3 +236,11 @@ and adjust SELinux policy with
 ```sudo chcon -R -t httpd_sys_rw_content_t /var/www/html/mediawiki```
 
 ![image](https://github.com/user-attachments/assets/2e9e2ff5-b6cc-4096-807a-bb659d4d3b36)
+
+Lastly, since we will be using this through the VRRP and HAProxies, we must modify a value in LocalSettings.php on both webservers
+
+```sudo nano /var/www/html/mediawiki/LocalSettings.php```
+
+![image](https://github.com/user-attachments/assets/26844ac9-f8db-42ae-8e78-b1a248aaeda8)
+
+and change this line to ```http://10.0.17.107```
