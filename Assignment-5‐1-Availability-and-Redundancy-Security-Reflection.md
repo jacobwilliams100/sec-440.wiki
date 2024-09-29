@@ -8,6 +8,12 @@ Instead of web01 and web01 sharing the 'remote'@'%' MariaDB account to access th
 
 https://virtual-dba.com/blog/mysql-user-wildcard-and-localhost-hosts/
 
-# Problem 2:
+# Problem 2: Vulnerability to VIP Spoofing
+
+An adversary on the WAN network could configure a device to claim the same address as the WAN VRRP virtual IP in order to intercept traffic intended for the legitimate VRRP virtual IP. Not only would this disrupt legitimate VIP traffic, but the adversary could also analyze the traffic to gain sensitive information such as MediaWiki passwords.
+
+## Solution 2: Enforcing SSL/TLS to secure traffic
+
+Using a self-signed certificate, you could enforce the point-to-point encryption of web traffic between WAN users and the web01 and web02 webservers. The underlying Apache configurations would need to be modified to enforce HTTPS traffic only, the firewall rule would need to allow port 443 too. The VYOS WAN-to-LAN NAT rules would need to be changed from port 80 (HTTP) to port 443 (HTTPS). And lastly, the HAProxy configuration would need to bind to port 443 instead of port 80. However, once set up, it would require all clients to connect using SSL/TLS encryption, preventing VIP spoofers from intercepting sensitive information such as passwords.
 
 # Problem 3:
