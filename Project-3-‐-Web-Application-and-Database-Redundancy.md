@@ -117,7 +117,7 @@ web01/02 should now be able to log into the galera cluster using the opt VRRP an
 
 ## Bookstack implementation
 
-I will be implementing MediaWiki, a wiki platform.
+I will be implementing MediaWiki, a wiki platform. web01 and web02 will each run an instance of mediawiki serving content from a shared database running on the u1/u2/u3 Galera cluster. With this setup changes made on on MediaWiki server will replicate to the other, and any one webserver or database server can fail without affecting the operation of the Wiki
 
 Creating mediawiki database and granting permissions on u1
 
@@ -203,7 +203,7 @@ on xubuntu-wan, use the browser to navigate to 10.0.5.100 (or 10.0.5.101 for web
 
 We will use the browser to complete the installation. For expediency's sake, we will keep most settings default.
 
-The databse step is very important. 
+The database step is very important. 
 
 Set the database host to 10.0.6.10 (the HAProxy for the Galera Cluster)
 
@@ -255,3 +255,16 @@ To test access, go on xubuntu-WAN and open a web browser
 
 connect to the virtual IP at ```http://10.0.17.107/mediawiki```
 
+![image](https://github.com/user-attachments/assets/86d8d16c-93ec-4e82-903b-3898b3b0a05c)
+
+It will work as long as at least one of the web servers is running. Turn web1 off and try connecting to the page again
+
+![image](https://github.com/user-attachments/assets/f33b44bf-5240-4caf-a144-e8e9d55f6bd8)
+
+Notice its running on the web-02 node now.
+
+But it serves the same content. This is redundancy.
+
+# Reflection
+
+This project was the most challenging yet, but also the most constructive. Part 1 was relatively smooth, and I mostly relied on web resources to learn how to set my configurations. My major issue with this step was that I didn't realize I needed to start the cluster with ```sudo galera_new_cluster``` before it would work. After this, the cluster worked as expected. For Part 2, I decided to challenge myself by using the Galera cluster, Apache, and PHP (essentially a LAMP STACk) to implement a redundant open-source CMS called MediaWiki. I spent a really long time trying to figure out how to update PHP from CentOS 7's PHP 7.2 but nothing was working so instead I just decided to install an older version of MediaWiki that supported PHP 7.2. The last and perhaps most frustrating issue I encountered was that my MediaWiki was only functional from the LAN side. From the WAN side, the redirects were not working properly so I could not use the site. After much troubleshooting, I realized my issue was that in LocalSettings.php, I needed to set $wgServer to the virtual IP. I needed to do this on both machines. Without doing this, MediaWiki didn't know what FQDN to redirect the client to. This all took me a very long time, but I feel that I learned a lot from this project.
