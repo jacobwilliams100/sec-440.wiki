@@ -28,7 +28,7 @@ During setup, I had a very difficult time upgrading my web servers PHP version p
 
 * CVE-2021-44857 involves exploiting the 'mcrundo' or 'mcrrestore' function to copy the content of any revision and save it to any other page, overwriting its content, all without permission.
 
-## Solution 3
+## Solution 3: Replace web01&02 with newer Rocky VM (With New Versions of PHP and MediaWiki) or Use Recommended Workaround
 
 The best way to deal with this vulnerability is to simply update MediaWiki to the newest version (1.42) which has long since patched these vulnerabilities out. However, this goes back to my original problem of being unable to upgrade the PHP version on the deprecated CentOS 7, so I think the best solution would be to rebuild web01 and web02 with MediaWiki 1.42 on Rocky Linux 9.4 instead, which includes the required PHP 8.2 in its default repositories. The database content would not even have to be migrated because u1-3 are already running the compatible MariaDB server version 10.6.
 
