@@ -35,4 +35,5 @@ The best way to deal with this vulnerability is to simply update MediaWiki to th
 A more expedient option would be implementing MediaWiki's recommended workaround of editing LocalSettings.php to disable the 'mcrundo' and 'mcrrestore' completely, on both web01/web02. This would be much faster, but could potentially leave MediaWiki open to other security exploits.
 
 https://www.mediawiki.org/wiki/MediaWiki_1.34
+
 https://www.mediawiki.org/wiki/2021-12_security_release/FAQ
