@@ -1,0 +1,19 @@
+# Deliverable 1: Screenshot of running Windows Sandbox
+
+![{CD49B63E-CB55-4296-8986-F038C4DFFCFE}](https://github.com/user-attachments/assets/6dec92f5-e923-4aff-9690-6e3e67a71361)
+
+# Deliverable 2
+
+## Configuration File
+
+![{D31F1F09-24E4-452E-A9E4-2F749DC74EB3}](https://github.com/user-attachments/assets/1ba6b20b-dcc7-4167-847a-4a5fb7c0f81e)
+
+## Ping to google.com (not working)
+
+![{C2972769-7AB6-46F3-B8F5-A946DBF8D3FF}](https://github.com/user-attachments/assets/7555fc94-5271-470e-97dd-5aedd9a77ac2)
+
+## Shared Directory with Host
+
+![{63D50575-606E-41FF-BACD-97D5C1BFFC83}](https://github.com/user-attachments/assets/e309f0cd-52de-438b-bcb7-901ac399704f)
+
+# Deliverable 3: Proof of my working Run-in-Sandbox
