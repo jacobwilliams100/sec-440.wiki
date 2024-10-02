@@ -20,5 +20,12 @@
 
 # Deliverable 3: Proof of my working Run-in-Sandbox
 
-
 ![image](https://github.com/user-attachments/assets/6bf00eb2-55a2-4345-bb87-03906be2e962)
+
+# Deliverable 4: Proof of Powershell repo being utilized by my system
+
+![image](https://github.com/user-attachments/assets/1f2e6bb0-f049-4163-b7f7-18b637e9aa7c)
+
+![image](https://github.com/user-attachments/assets/54eeaf6c-80c8-43e8-bd14-313208fc75d8)
+
+# Proof of Malware Running in Sandbox
