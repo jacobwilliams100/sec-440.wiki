@@ -6,7 +6,7 @@
 
 ## Configuration File
 
-![{D31F1F09-24E4-452E-A9E4-2F749DC74EB3}](https://github.com/user-attachments/assets/1ba6b20b-dcc7-4167-847a-4a5fb7c0f81e)
+![image](https://github.com/user-attachments/assets/9036cbeb-bd41-463a-aba8-a073b5b23f70)
 
 ## Ping to google.com (not working)
 
