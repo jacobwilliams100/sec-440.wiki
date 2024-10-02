@@ -30,3 +30,12 @@
 
 # Proof of Malware Running in Sandbox
 
+Luckily, the script fails because we are not connected to the internet. If we were, it might be able to send data to an adversary on the internet.
+
+![image](https://github.com/user-attachments/assets/465081dd-ac0c-4470-ba3e-68a86cd09bcc)
+
+![image](https://github.com/user-attachments/assets/14b6114f-224a-4960-bb7d-d8566f32bd45)
+
+# Reflection
+
+I encountered some frustrations with this lab. In particular, the BanterBox Windows-Sandbox utility was challenging to get working. It was hard to get the malware to run in Sandbox because it always got caught by the built-in, un-modifiable Windows Defender. It turns out it needed to be disabled in the configuration file. That said, I enjoyed getting to learn how to use Windows Sandbox. If I was testing malware, I think it would use a conventional VM such as a Windows installation in a VMWare VM, but this is an option that I didn't know about and will probably use in the future.
