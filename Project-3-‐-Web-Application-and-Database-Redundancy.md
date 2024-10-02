@@ -115,7 +115,7 @@ web01/02 should now be able to log into the galera cluster using the opt VRRP an
 
 ![image](https://github.com/user-attachments/assets/0c111afe-7735-49a3-9b29-729dd0533c12)
 
-## Bookstack implementation
+## MediaWiki implementation
 
 I will be implementing MediaWiki, a wiki platform. web01 and web02 will each run an instance of mediawiki serving content from a shared database running on the u1/u2/u3 Galera cluster. With this setup changes made on on MediaWiki server will replicate to the other, and any one webserver or database server can fail without affecting the operation of the Wiki
 
