@@ -80,12 +80,25 @@ Netmask: ```255.255.255.0```
 
 IGW: ```10.0.5.1```
 
-DNS: ```10.0.5.1```
+DNS: ```10.0.5.5``` (AD01)
 
-![{B1BBE31B-63EE-453D-80AC-F07A466CC29A}](https://github.com/user-attachments/assets/6dfb8e0e-5df7-42ad-a0af-079869c2f2fc)
+![{C5F58428-7EAE-4E51-8703-E59A098B36B0}](https://github.com/user-attachments/assets/d7a82a8f-fd7b-4f31-9eb5-424d5b4fc517)
 
 Test ping
 
 ![{4A7CAA66-1C76-4997-9270-377E04EEC3A8}](https://github.com/user-attachments/assets/77fded4b-ea92-46a0-96aa-8e5285aa0f1c)
 
-and Join to the **jake.local** domain
+### Joining to jake.local domain
+
+use sconfig
+
+![{AFD18623-78E4-47FE-AF51-98840F66692D}](https://github.com/user-attachments/assets/9ae0e7e6-a2e9-4136-8bdf-ba3b6dbf2e57)
+
+You will need to restart.
+
+## WKS1
+
+Put it on LAN network
+
+![{A122367D-7239-45DE-8CA8-01C0929CBA02}](https://github.com/user-attachments/assets/fd5bc26e-e78b-4ab8-9765-b1fe8f8b3abe)
+
