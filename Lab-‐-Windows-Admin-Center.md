@@ -102,3 +102,41 @@ Put it on LAN network
 
 ![{A122367D-7239-45DE-8CA8-01C0929CBA02}](https://github.com/user-attachments/assets/fd5bc26e-e78b-4ab8-9765-b1fe8f8b3abe)
 
+IP Settings
+
+IPv4 Address: ```10.0.5.8```
+
+Netmask: ```255.255.255.0```
+
+IGW: ```10.0.5.1```
+
+DNS: ```10.0.5.5``` (AD01)
+
+![image](https://github.com/user-attachments/assets/0d9fcb88-b493-4028-8d2f-f4b801fdedcb)
+
+Testing Connection
+
+![image](https://github.com/user-attachments/assets/074e0bab-4fdb-409a-927a-c2d7c1f3535a)
+
+Joining to domain
+
+![image](https://github.com/user-attachments/assets/191a4dcf-64ce-41fa-85f7-1b137cc5c937)
+
+![image](https://github.com/user-attachments/assets/6009e3fb-ed3f-48b8-b4b3-516539d80043)
+
+After doing this, restart
+
+# Windows Admin Center on FS01
+
+download with ```Invoke-WebRequest -Uri "https://aka.ms/WACDownload" -OutFile WindowsAdminCenter.msi```
+
+install with `.\WindowsAdminCenter.msi`
+
+![image](https://github.com/user-attachments/assets/4007b2d4-bedd-4b8f-a66b-ced83ca5f6fa)
+
+Default settings are fine
+
+![image](https://github.com/user-attachments/assets/7ec16f83-b804-426f-a4b1-22b3faa48a29)
+
+## Deliverable 1
+
