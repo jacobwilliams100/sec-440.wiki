@@ -138,5 +138,7 @@ Default settings are fine
 
 ![image](https://github.com/user-attachments/assets/7ec16f83-b804-426f-a4b1-22b3faa48a29)
 
+back on WKS01, connect to this URL, and use your domain admin credentials to enter the site.
+
 ## Deliverable 1
 
