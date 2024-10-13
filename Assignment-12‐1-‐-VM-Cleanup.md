@@ -17,9 +17,7 @@ To save on computing resources, we will be shutting down some of the unneeded VM
 
 ![image](https://github.com/user-attachments/assets/c1562ad1-911f-42dc-a6f9-5ba037b16234)
 
-Note: we lack the permissions to rename VMs, so simply just leave them shut down.
-
-## VyOS1 Reconfiguration
+# VyOS1 Reconfiguration
 
 We will be restoring VyOS1 to a non-redundant state.
 
@@ -68,3 +66,7 @@ Remove the obsolete VRRP rules with
 Because vyos1 inherited the vyos1&2 shared address (10.0.5.1), the other machines should continue to function as normal
 
 ![image](https://github.com/user-attachments/assets/aa3d8049-046b-4413-b612-e0fd4ae3e760)
+
+## Deliverable 2: Browse from xubuntu-lan to champlain.edu
+
+![image](https://github.com/user-attachments/assets/d588a276-a61c-44ee-988a-e65d066a6a1f)
