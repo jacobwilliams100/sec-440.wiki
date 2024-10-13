@@ -192,6 +192,8 @@ open admin powershell and run the command ```winrm quickcondig```
 
 ![image](https://github.com/user-attachments/assets/957ce027-1659-48cc-915a-095da2af5c15)
 
+### Reconfiguring Windows Defender Firewall
+
 Open Windows Defender Firewall with Advanced Security and Enable this rule:
 
 ![image](https://github.com/user-attachments/assets/6971b601-d257-47c7-b7d5-0213528bfa72)
