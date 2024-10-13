@@ -126,7 +126,7 @@ Joining to domain
 
 After doing this, restart
 
-# Windows Admin Center on FS01
+# Task 1: Windows Admin Center on FS01
 
 download with ```Invoke-WebRequest -Uri "https://aka.ms/WACDownload" -OutFile WindowsAdminCenter.msi```
 
@@ -140,5 +140,78 @@ Default settings are fine
 
 back on WKS01, connect to this URL, and use your domain admin credentials to enter the site.
 
-## Deliverable 1
+You will need to manually add all hosts using the GUI
+
+![image](https://github.com/user-attachments/assets/02cca2a7-fdaf-4391-b26a-6862a6e5077f)
+
+## Deliverable 1: Screenshot showing three of your windows systems.
+
+![image](https://github.com/user-attachments/assets/3b9c5e69-d202-435a-bf15-bb4ecb25d817)
+
+# Task 2: Windows Admin Center “Extensions” for Active Directory and DNS management
+
+After this, go to the settings wheel->Extensions
+
+![image](https://github.com/user-attachments/assets/0d9c8e17-2b5c-4da8-b0be-cd86896af402)
+
+from the list, install the "Active Directory" and "DNS" Extensions, hit install for each
+
+![image](https://github.com/user-attachments/assets/ba686a70-3530-48b7-ab63-a9d0d5bfbfee)
+
+Back on the landing page, right click AD01 (log in with named domain admin created earlier)
+
+We can configure ADDS and DNS (using the Extensions we installed earlier) with these icons on the sidebar
+
+![image](https://github.com/user-attachments/assets/ae312275-4fb8-4444-a1b4-ee460f2d409f)
+
+## Deliverable 2. Figure out how to add functionality to WAC that will allow us to manage AD and DNS Provide screenshots
+
+![image](https://github.com/user-attachments/assets/27c632b3-a02e-4017-90f4-9df26293732f)
+
+![image](https://github.com/user-attachments/assets/464c8020-c2ce-4e6b-9f43-06693f580385)
+
+# Task 3: While accessing WAC on FS01 from a browser on WKS1, use the remote powershell tool to access a powershell terminal on AD01
+
+It's as simple as scrolling down and clicking "Powershell" on the sidebar and logging in as domain admin.
+
+## Deliverable 3. Figure out how to invoke a remote powershell session with AD01
+
+![image](https://github.com/user-attachments/assets/374cdc52-0569-44b5-b1bd-798047498d58)
+
+# Task 4: Use WAC to remote into WKS1
+
+Simply trying to connect will throw this error
+
+![image](https://github.com/user-attachments/assets/6936b9f0-b41d-4455-880a-940adbc38f3a)
+
+To make this work, we need to enable and configure WinRM, and set up the firewall to allow remote desktop connections. There are many ways to do this, so we will
+
+### Enabling WinRM
+
+open admin powershell and run the command ```winrm quickcondig```
+
+![image](https://github.com/user-attachments/assets/957ce027-1659-48cc-915a-095da2af5c15)
+
+Open Windows Defender Firewall with Advanced Security and Enable this rule:
+
+![image](https://github.com/user-attachments/assets/6971b601-d257-47c7-b7d5-0213528bfa72)
+
+You should now be able to access the machine with the YOURNAME\yourname-adm domain account
+
+Go to Remote Desktop on the sidebar, and log in once again
+
+![image](https://github.com/user-attachments/assets/3253851f-3629-408e-8f9e-96d5b3306635)
+
+It may tell you that you need to enable Remote Desktop, follow the link and Enable it.
+
+![image](https://github.com/user-attachments/assets/7c4aa1c6-9291-4623-a80d-8b524e3fe020)
+
+Try again, and you should be able to connect now!
+
+## Deliverable 4: Figure out how to deal with this error for wks1 and demonstrate your success by using the Remote Desktop Feature within WAC.
+
+![image](https://github.com/user-attachments/assets/82671ee1-725d-4542-af2b-624ffb0c2685)
+
+
+![image](https://github.com/user-attachments/assets/dce571fb-ecdd-42f3-ae71-dee12927072d)
 
