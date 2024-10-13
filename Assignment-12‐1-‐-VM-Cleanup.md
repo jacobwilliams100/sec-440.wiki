@@ -11,7 +11,7 @@ To save on computing resources, we will be shutting down some of the unneeded VM
 * web01
 * web02
 
-## Deliverable: Screenshot showing Powered off systems that have been renamed
+## Deliverable 1: Screenshot showing Powered off systems that have been renamed
 
 (as stated, I do not have permissions to rename systems at this time. However, the obsolete systems are powered off and marked in this journal)
 
