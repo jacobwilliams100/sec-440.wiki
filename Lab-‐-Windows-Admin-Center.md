@@ -211,7 +211,3 @@ Try again, and you should be able to connect now!
 ## Deliverable 4: Figure out how to deal with this error for wks1 and demonstrate your success by using the Remote Desktop Feature within WAC.
 
 ![image](https://github.com/user-attachments/assets/82671ee1-725d-4542-af2b-624ffb0c2685)
-
-
-![image](https://github.com/user-attachments/assets/dce571fb-ecdd-42f3-ae71-dee12927072d)
-
