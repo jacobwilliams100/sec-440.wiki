@@ -82,8 +82,6 @@ IGW: ```10.0.5.1```
 
 DNS: ```10.0.5.5``` (AD01)
 
-![{C5F58428-7EAE-4E51-8703-E59A098B36B0}](https://github.com/user-attachments/assets/d7a82a8f-fd7b-4f31-9eb5-424d5b4fc517)
-
 Test ping
 
 ![{4A7CAA66-1C76-4997-9270-377E04EEC3A8}](https://github.com/user-attachments/assets/77fded4b-ea92-46a0-96aa-8e5285aa0f1c)
