@@ -126,3 +126,10 @@ once again, enter ```exit``` twice and close the lab with ```lab finish selinux-
 
 ![image](https://github.com/user-attachments/assets/0ee0618e-846e-4fa3-94eb-8a23510a9da8)
 
+## Guided Lab #3: Adjust SELinux Policy with Booleans
+
+Like the previous labs, start it up on student@workstation with ```lab start selinux-booleans``` and get into root@servera
+
+![image](https://github.com/user-attachments/assets/abfc7ff6-2853-46f0-8604-7b7759a027e4)
+
+![image](https://github.com/user-attachments/assets/94ee55b4-a90d-47ca-a3b7-98e0cb2e8ee8)
