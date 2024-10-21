@@ -133,3 +133,57 @@ Like the previous labs, start it up on student@workstation with ```lab start sel
 ![image](https://github.com/user-attachments/assets/abfc7ff6-2853-46f0-8604-7b7759a027e4)
 
 ![image](https://github.com/user-attachments/assets/94ee55b4-a90d-47ca-a3b7-98e0cb2e8ee8)
+
+We will edit /etc/httpd/conf.d/userdir.conf to allow users to publish web content from their home directory. Do: ```nano /etc/httpd/conf.d/userdir.conf```
+
+and comment out this line, and uncomment that one.
+
+![image](https://github.com/user-attachments/assets/46cf2473-3773-4ef7-bf51-da5568e23e52)
+
+start apache with ```systemctl enable --now httpd`
+
+![image](https://github.com/user-attachments/assets/79ecf738-6165-4d61-8edb-9d307efb15b2)
+
+In another terminal, ssh into student@servera but do NOT elevate to root
+
+![image](https://github.com/user-attachments/assets/ec2a865f-ec3a-48ce-98ae-e7974fbf8e7f)
+
+make a new directory with ```mkdir ~/public_html```
+
+![image](https://github.com/user-attachments/assets/bea29edf-818e-4c49-b373-456eb6855b43)
+
+and create an index file with ```echo 'This is student content on SERVERA.' > ~/public_html/index.html```
+
+![image](https://github.com/user-attachments/assets/b5352e49-dcc4-4c28-9402-b5008dd349c2)
+
+We must change the ```/home/student``` directory permissions to allow the Apache web service to access the ```public_html``` folder.
+
+```chmod 711 ~```
+
+```ls -ld ~```
+
+![image](https://github.com/user-attachments/assets/e929cf60-00a8-4d75-aa3b-fdac1a527252)
+
+Now open firefox and connect to ```http://servera/~student/index.html```
+
+![image](https://github.com/user-attachments/assets/982db6e5-7360-4907-aedb-3e233b20c0ad)
+
+as expected, we do not have access yet.
+
+Back on the root@servera terminal, run ```getsebool -a | grep home```
+
+This error line indicates that access to this directory is restricted for the httpd service
+
+![image](https://github.com/user-attachments/assets/f117c00c-b59b-452d-a6f4-c9c7ceafe8d7)
+
+to enable the permission, run ```setsebool -P httpd_enable_homedirs on```
+
+![image](https://github.com/user-attachments/assets/614788b0-4462-4f1a-881d-650507831ac4)
+
+Now try connecting to the server on firefox again
+
+![image](https://github.com/user-attachments/assets/45544c6a-0de1-4b21-bccb-910f058a3293)
+
+It works!
+
+once again, ```exit``` twice and close the lab with ```lab finish selinux-booleans```
