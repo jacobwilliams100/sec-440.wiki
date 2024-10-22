@@ -287,3 +287,7 @@ and finish with ```lab finish selinux-review```
 ![image](https://github.com/user-attachments/assets/33b9459c-009d-4ea5-b71a-f5e9b91bc24d)
 
 don't forget to shut down your environment to avoid wasting VM hours!
+
+# Reflection
+
+I certainly appreciated getting the change to learn about the inner workings of SELinux. Up until now, I only had a vague understanding that SELinux was an in-built security function that I sometimes had to turn off because it would prevent certain things from running. From this lab, I learned why simply turning it off isn't ideal; it is necessary for any Linux system that needs to protect resources from access. Furthermore, I now feel equipped to troubleshoot SELinux permissions issues in a more mindful way than simply turning it off. I really enjoyed learning how to read the logs to find key information to solve issues. I still do not think its easy, but I feel that I have a working understanding now. 
