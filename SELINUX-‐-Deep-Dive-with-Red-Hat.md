@@ -204,6 +204,86 @@ use ```less``` to view the contents of ```/var/log/messages```
 
 ```less /var/log/messages```
 
-![image](https://github.com/user-attachments/assets/985f390c-0617-4b57-8a36-5a9e0b9a4dbd)
+![image](https://github.com/user-attachments/assets/78e2f39f-acb2-46d1-b84a-cc5cb00f37f2)
 
-this is the warning we are looking for.
+this is the command we want. Run it.
+
+![image](https://github.com/user-attachments/assets/e145410f-d86f-465d-a7f3-284efa69af41)
+
+check the SELinux context for httpd by running ```ls -ldZ /var/www/html```
+
+![image](https://github.com/user-attachments/assets/25bc63fa-2cd8-4da6-8dd9-8052118f8c3e)
+
+From here, we can see the appropriate SELinux context is httpd_sys_content_t
+
+We will use ausearch to search the audit log for the entries that caused the alert:
+
+```ausearch -m AVC -ts today```
+
+![image](https://github.com/user-attachments/assets/ff37944c-d306-4a4f-bf60-a987b36792e9)
+
+We resolve the issue by applying the ```httpd_sys+content_t``` context:
+
+```semanage fcontext -a -t httpd_sys_content_t '/custom(/.*)?'```
+
+and
+
+```restorecon -Rv /custom```
+
+![image](https://github.com/user-attachments/assets/26c5f989-2feb-4acb-af57-3fd0a138d7eb)
+
+Now try connecting to the webpage again.
+
+![image](https://github.com/user-attachments/assets/33a17f19-6832-472a-a62a-b9a9f0708545)
+
+It works!
+
+once again, ```exit``` twice and close the lab with ```lab finish selinux-issues```
+
+![image](https://github.com/user-attachments/assets/89ba34ba-1e15-4fb5-be34-1ef747fcd96c)
+
+## Module Lab: Manage SELinux Security
+
+start the lab on student@workstation with ```lab start selinux-review```
+
+![image](https://github.com/user-attachments/assets/85c1d667-a685-4228-8991-acdfd7c49e34)
+
+1. Log in to the serverb machine as the student user and switch to the root user.
+
+![image](https://github.com/user-attachments/assets/748938a0-f59d-4d02-ae57-1c8af207c838)
+
+2. From a web browser on the workstation machine, view the http://serverb/lab.html web page. You see the error message: You do not have permission to access this resource.
+
+![image](https://github.com/user-attachments/assets/843711d3-474e-488e-8b79-5be382f6a250)
+
+3. Research and identify the SELinux issue that prevents the Apache service from serving web content.
+
+![image](https://github.com/user-attachments/assets/242f8c45-5a2c-4af0-a13b-69d9a1144a47)
+
+![image](https://github.com/user-attachments/assets/332ab8d4-c708-41ec-be15-08b27c3a2ffa)
+
+![image](https://github.com/user-attachments/assets/d00e37cb-230f-41ce-9621-ba89e7a63d20)
+
+4. Display the SELinux context of the new HTTP document directory and the original HTTP document directory. Resolve the SELinux issue that prevents the Apache server from serving web content.
+
+![image](https://github.com/user-attachments/assets/4e915abd-675a-40c4-8e6e-d2b45d167a51)
+
+![image](https://github.com/user-attachments/assets/bc9d50b9-0428-4db9-91a7-6cb689f34dfc)
+
+5. Verify that the Apache server can now serve web content.
+
+![image](https://github.com/user-attachments/assets/1b5bcd90-e7f1-4316-9b3a-82ce3f3014df)
+
+6. Return to the workstation machine as the student user
+
+![image](https://github.com/user-attachments/assets/5e3cfd31-d296-416d-9033-e9aaaaebde96)
+
+Now submit for grading with ```lab grade selinux-review```
+
+![image](https://github.com/user-attachments/assets/ee65335b-5c89-43db-b61b-29933ffef012)
+
+and finish with ```lab finish selinux-review```
+
+![image](https://github.com/user-attachments/assets/33b9459c-009d-4ea5-b71a-f5e9b91bc24d)
+
+don't forget to shut down your environment to avoid wasting VM hours!
