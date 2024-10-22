@@ -187,3 +187,23 @@ Now try connecting to the server on firefox again
 It works!
 
 once again, ```exit``` twice and close the lab with ```lab finish selinux-booleans```
+
+![image](https://github.com/user-attachments/assets/5ba7038c-3b77-49ce-9bec-1703705d599e)
+
+## Guided Lab #4: Investigate and Resolve SELinux Issues
+
+once again, start the lab with ```lab start selinux-issues```
+
+![image](https://github.com/user-attachments/assets/5d28f493-904d-4eb7-8b64-8770946898ea)
+
+and ssh into root@servera
+
+![image](https://github.com/user-attachments/assets/77c3890f-11e7-43b6-b213-1da4fcc9bc13)
+
+use ```less``` to view the contents of ```/var/log/messages```
+
+```less /var/log/messages```
+
+![image](https://github.com/user-attachments/assets/985f390c-0617-4b57-8a36-5a9e0b9a4dbd)
+
+this is the warning we are looking for.
