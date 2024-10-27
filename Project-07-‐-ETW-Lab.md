@@ -43,3 +43,9 @@ Back on the recorder, we click Save.
 we will put the ETL tile in the same location for now.
 
 ![image](https://github.com/user-attachments/assets/3bd34e47-3430-4a1b-928a-d564f77f1a76)
+
+It will take a moment to save. when it does, "Open in WPA"
+
+![image](https://github.com/user-attachments/assets/ac95daf6-4010-4d77-835a-9fd33666667f)
+
+
