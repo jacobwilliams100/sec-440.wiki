@@ -136,4 +136,18 @@ To validate this, we will query it with ```logman query mytrace1 -ets```
 
 ![image](https://github.com/user-attachments/assets/2c71c735-b3de-4ca5-a2d2-687140753273)
 
-We want to add a provider to mytrace1, namely Microsoft-Windows-Kernel-Process
+We want to add a provider to mytrace1, namely Microsoft-Windows-Kernel-Process. More specifically, we want to add WINEVENT_KEYWORD_PROCESS and WINEVENT_KEYWORD_IMAGE, which, if we look at the GUID output from earlier, have values of 0x0000000000000010 and 0x0000000000000040 respectively. We can combine these by adding them which gives us 0x0000000000000050 (which we can shorten to 0x50).
+
+We update mytrace1 with this value with ```logman update mytrace1 -p Microsoft-Windows-Kernel-Process 0x50 -ets```
+
+![image](https://github.com/user-attachments/assets/af8a18ce-33dc-47a4-a907-40b88c8367d5)
+
+And we update the trace to add Microsoft-Windows-Kernel-File provider values with ```logman update mytrace1 -p Microsoft-Windows-Kernel-File 0x1100 -ets``` (the value 1100 represents the combination of the file values we want)
+
+![image](https://github.com/user-attachments/assets/ca112ac2-bd65-4f28-936f-eaccb234c325)
+
+Now we check our trace with ```logman query mytrace1 -ets```
+
+## Deliverable #5: provide a screenshot of your query mytrace1 output showing the provider being added to this trace.
+
+![image](https://github.com/user-attachments/assets/03e5c80a-4a7e-48ad-9621-4c64a6a6cabb)
