@@ -151,3 +151,4 @@ Now we check our trace with ```logman query mytrace1 -ets```
 ## Deliverable #5: provide a screenshot of your query mytrace1 output showing the provider being added to this trace.
 
 ![image](https://github.com/user-attachments/assets/03e5c80a-4a7e-48ad-9621-4c64a6a6cabb)
+
