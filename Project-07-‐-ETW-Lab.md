@@ -48,6 +48,10 @@ It will take a moment to save. when it does, "Open in WPA"
 
 ![image](https://github.com/user-attachments/assets/ac95daf6-4010-4d77-835a-9fd33666667f)
 
+From here, we can begin analyzing the recording.
+
+![image](https://github.com/user-attachments/assets/829750bb-edc7-4853-a99a-22e9f646f0ed)
+
 ## Deliverable #1: Finding Notepad and File Created using WPA
 
 To find the action where I saved ETWLAB.txt, I first went to the file I/O section (count by process) and ran a search for the full directory path of ETWLAB.txt and then started looking at the ones under the notepad.exe tab. Under the "write" event type, I found two events that I believe match the create and write processes that correspond to our actions with the ETWLAB.txt file.
@@ -55,4 +59,32 @@ To find the action where I saved ETWLAB.txt, I first went to the file I/O sectio
 ![image](https://github.com/user-attachments/assets/51f07069-2468-4988-83b1-25b86995c27f)
 
 # Part #2 – Analyzing Traces using PrefView
+
+Downloading PrefView
+
+![image](https://github.com/user-attachments/assets/b2ca3e94-d112-46b9-b06a-b81a13124799)
+
+Running PrefView
+
+![image](https://github.com/user-attachments/assets/1cc346df-2996-4abe-aedd-78a5ee0b1172)
+
+We open the .etl file (I created a new capture because I was having trouble with the previous one)
+
+![image](https://github.com/user-attachments/assets/6b7b57f3-e907-4e38-ac7c-6068a89b74a4)
+
+If we go to Processes / Files / Registry Stacks, and go to the Name tab, we can find notepad.exe
+
+![image](https://github.com/user-attachments/assets/802fe310-5864-4cf5-8327-5d0533bd717e)
+
+## Deliverable #2: Finding Notepad and File Created using PrefView
+
+Finding the notepad process was easy,
+
+To find the save operations for ETWLab2.txt, I went to the Events window, and entered "notepad" as the process filter, the filename "ETWLAB2" as the text filter, and Windows Kernel/FileIO/Write as the Event Type filter to find these two actions which seem to correspond to the two times I saved text to ETWLab2.txt.
+
+![image](https://github.com/user-attachments/assets/f292bcb5-5800-4cb2-a2e8-0432019680c6)
+
+![image](https://github.com/user-attachments/assets/ee8adb85-bed3-4031-a019-1ee7a288b6c4)
+
+## Deliverable #2: Finding Notepad and File Created using PrefView
 
