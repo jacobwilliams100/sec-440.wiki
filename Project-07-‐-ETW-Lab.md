@@ -74,11 +74,11 @@ We open the .etl file (I created a new capture because I was having trouble with
 
 If we go to Processes / Files / Registry Stacks, and go to the Name tab, we can find notepad.exe
 
-![image](https://github.com/user-attachments/assets/802fe310-5864-4cf5-8327-5d0533bd717e)
-
 ## Deliverable #2: Finding Notepad and File Created using PrefView
 
-Finding the notepad process was easy,
+Finding the notepad process was easy because there were not very many and I could simply find it from the relatively short list on the Processes / Files / Registry Stacks page and going to the "By Name" tag to sort them and it happened to be towards the top.
+
+![image](https://github.com/user-attachments/assets/802fe310-5864-4cf5-8327-5d0533bd717e)
 
 To find the save operations for ETWLab2.txt, I went to the Events window, and entered "notepad" as the process filter, the filename "ETWLAB2" as the text filter, and Windows Kernel/FileIO/Write as the Event Type filter to find these two actions which seem to correspond to the two times I saved text to ETWLab2.txt.
 
@@ -86,5 +86,53 @@ To find the save operations for ETWLab2.txt, I went to the Events window, and en
 
 ![image](https://github.com/user-attachments/assets/ee8adb85-bed3-4031-a019-1ee7a288b6c4)
 
-## Deliverable #2: Finding Notepad and File Created using PrefView
+# Part #3 – Tracing Windows Events using Logman
+
+(no installation needed, comes with Windows)
+
+Starting admin command prompt
+
+![image](https://github.com/user-attachments/assets/b80371ef-cf33-4ed0-bdfb-20ebb84ce9b4)
+
+Create a list of log providers with ```logman query providers```
+
+The resulting list is too long to make effective use of
+
+![image](https://github.com/user-attachments/assets/d0d4f302-ee29-46af-bf50-7d6fe885ae28)
+
+Let's query only the Microsoft-Windows-Kernel-Process using ```logman query providers Microsoft-Windows-Kernel-Process```
+
+![image](https://github.com/user-attachments/assets/c024fc44-5a61-46c8-9bb7-e6cd58525d9c)
+
+This GUID is the one we are looking for...
+
+We can get this provider via the GUID as well
+
+```logman query providers "{22FB2CD6-0E7B-422B-A0C7-2FAD1FD0E716}"```
+
+![image](https://github.com/user-attachments/assets/78e0b92f-d4ea-4eb9-ac7e-a3d782d7b368)
+
+Let's find the powershell provider with ```logman query providers | Select-String Powershell``` (need to switch to admin powershell for this)
+
+![image](https://github.com/user-attachments/assets/2464237c-3be2-4b83-8d76-e292fded21d7)
+
+Back in admin command prompt, we will query this GUID with ```logman query providers "{A0C1853B-5C40-4B15-8766-3CF1C58F985A}"```
+
+## Deliverable #3 - Submit a screenshot of the PowerShell provider output you found.
+
+![image](https://github.com/user-attachments/assets/6180d0c4-8841-41b6-be0a-fafff1d71744)
+
+# Part #4 – Creating Your Own Trace Session
+
+We create a trace session with ```logman create trace mytrace1 -ets```
+
+![image](https://github.com/user-attachments/assets/3b820b14-79a8-44e6-8313-c18ac3519e5e)
+
+This created the new trace ```mytrace1``` in the current directory.
+
+To validate this, we will query it with ```logman query mytrace1 -ets```
+
+## Deliverable #4: provide a screenshot of your query mytrace1 output.
+
+![image](https://github.com/user-attachments/assets/2c71c735-b3de-4ca5-a2d2-687140753273)
 
