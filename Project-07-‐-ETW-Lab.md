@@ -48,4 +48,11 @@ It will take a moment to save. when it does, "Open in WPA"
 
 ![image](https://github.com/user-attachments/assets/ac95daf6-4010-4d77-835a-9fd33666667f)
 
+## Deliverable #1: Finding Notepad and File Created using WPA
+
+To find the action where I saved ETWLAB.txt, I first went to the file I/O section (count by process) and ran a search for the full directory path of ETWLAB.txt and then started looking at the ones under the notepad.exe tab. Under the "write" event type, I found two events that I believe match the create and write processes that correspond to our actions with the ETWLAB.txt file.
+
+![image](https://github.com/user-attachments/assets/51f07069-2468-4988-83b1-25b86995c27f)
+
+# Part #2 – Analyzing Traces using PrefView
 
