@@ -136,3 +136,4 @@ To validate this, we will query it with ```logman query mytrace1 -ets```
 
 ![image](https://github.com/user-attachments/assets/2c71c735-b3de-4ca5-a2d2-687140753273)
 
+We want to add a provider to mytrace1, namely Microsoft-Windows-Kernel-Process
