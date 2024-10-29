@@ -38,4 +38,6 @@ and change this value to the port that you want
 
 ![image](https://github.com/user-attachments/assets/f1af47e9-c30f-4e9e-af66-abf55868857b)
 
-and restart 
+you will need to restart the service, but once you get back in it should be running on a new port.
+
+
