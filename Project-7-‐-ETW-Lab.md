@@ -266,3 +266,8 @@ In the event viewer for mytrace2, once again we use the text filter, this time t
 
 2. Hidden PowerShell
 
+This same event happens to contain the text for hiding the powershell window as well.
+
+![image](https://github.com/user-attachments/assets/b82a03c3-138c-4ea4-9e0e-c26a70ee6abd)
+
+
