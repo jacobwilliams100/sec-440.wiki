@@ -270,4 +270,43 @@ This same event happens to contain the text for hiding the powershell window as 
 
 ![image](https://github.com/user-attachments/assets/b82a03c3-138c-4ea4-9e0e-c26a70ee6abd)
 
+# Part #8 – Investigating Suspicious Executable
+
+Downloading trace1.7z
+
+![image](https://github.com/user-attachments/assets/22e0d927-45a1-4328-8ffc-6a367b8944f4)
+
+extracting zip
+
+![image](https://github.com/user-attachments/assets/da8a2e85-7f38-42cb-bcc0-1147452d6a96)
+
+Opening trace1.etl
+
+![image](https://github.com/user-attachments/assets/187de9f3-8d6b-40d3-8d4f-5a399d0c776f)
+
+I start reading line by line because I don't really know what I am looking for yet and find this line, findme.dll, which I am pretty sure is it.
+
+![image](https://github.com/user-attachments/assets/ea0e2406-8262-4260-8e0d-aad695f865ea)
+
+## Deliverable #11: Use the methods and techniques that you have learned so far to analyze this file and find the following:
+
+1. What was the name of the process that loaded the suspicious DLL?
+
+We only have the process number (4656) for this event and we are not given the name. 
+
+![image](https://github.com/user-attachments/assets/182383f6-5b31-438f-8a1c-3f8a94c81eed)
+
+2. What was the name of the DLL?
+
+findme.dll
+
+![image](https://github.com/user-attachments/assets/1a4bb5e8-6216-4e6f-bc43-9b9bf14c2bc4)
+
+3. Where is this Td from (file location)?
+
+\Device\HarddiskVolume1\Users\Public\Downloads
+
+![image](https://github.com/user-attachments/assets/5db737bd-df59-4cf5-a84f-6e2501dc4187)
+
+# Part #9 – Reflection
 
