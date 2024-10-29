@@ -154,11 +154,11 @@ Now we check our trace with ```logman query mytrace1 -ets```
 
 ## Deliverable #6: You are required to do the following (PLEASE READ CAREFULLY)
 
- * 1. Create a new trace named “mytrace2”
+ 1. Create a new trace named “mytrace2”
 
 ![image](https://github.com/user-attachments/assets/4ee89332-c7a6-439b-80c7-d90342d208cb)
 
-* 2. Use the same approach to update the trace with the PowerShell provider. You need to focus only on the “Pipeline of Commands” and the “-------/Operational” values, so make sure you find the correct summation for those two values.
+2. Use the same approach to update the trace with the PowerShell provider. You need to focus only on the “Pipeline of Commands” and the “-------/Operational” values, so make sure you find the correct summation for those two values.
 
 The "Pipeline of Commands" Keyword has the value ```0x0000000000000002```
 
@@ -170,7 +170,7 @@ so we assign this to mytrace2 with ```logman update mytrace2 -p  Microsoft-Windo
 
 ![image](https://github.com/user-attachments/assets/60317667-faa2-4c5a-9249-a348dfbbca79)
  
-* 3. Provide explanations and screenshots for all of your steps. (I have already been doing this)
+3. Provide explanations and screenshots for all of your steps. (I have already been doing this)
 
 Running mytrace2 with  ```logman query mytrace2 -ets```
 
@@ -180,5 +180,59 @@ Running mytrace2 with  ```logman query mytrace2 -ets```
 
 Creating ETWLAB3.txt (replaces ETWLAB2.txt in the lab because I already made ETWLAB2 while troubleshooting an earlier part)
 
+![image](https://github.com/user-attachments/assets/639edbe1-590f-420d-93c8-af191efef301)
+
+pinging google.com
+
+![image](https://github.com/user-attachments/assets/98c2bbea-cc8e-4149-9a61-9c945fdc89e2)
+
+Creating paint drawing ETWLAB3.png
+
+![image](https://github.com/user-attachments/assets/24179c6f-f08e-426f-a74a-6c44771cfe28)
+
+Running offensive powershell activity ```powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -Command "Get-Process" > processes.txt```
+
+![image](https://github.com/user-attachments/assets/42797f89-b90e-472a-99d6-40d7061b17ed)
+
+We will also do ```Get-ComputerInfo | Out-File system_info.txt``` to get computer info and save it to system_info.txt (perhaps without permission?)
+
+![image](https://github.com/user-attachments/assets/e80fc96d-b973-433e-a825-53460bb531e5)
+
+# Part #6 – Stopping Your Trace Session
+
+using ```logman query -ets``` we can see that both traces are running!
+
+## Deliverable #7: provide a screenshot of your query showing that both mytrace1 and mytrace2 are running.
+
+![image](https://github.com/user-attachments/assets/8afd4374-ffc3-4f8e-9b25-413171a0e08d)
+
+Now we stop these traces with ```logman stop mytrace1 -ets``` & ```logman stop mytrace2 -ets```
+
+![image](https://github.com/user-attachments/assets/2822cf46-08ac-44b1-9cd2-653685932bdd)
+
+We run ```logman query -ets``` again to make sure they stopped
+
+![image](https://github.com/user-attachments/assets/9b7a06c8-24f3-4463-8831-63f14cd0e0fc)
+
+## Deliverable #8: provide a screenshot of your query showing that both mytrace1 and mytrace2 are no longer running and have been successfully stopped, similar to the output of 1.4.
+
+mytrace1 and mytrace2 are nowhere to be found!
+
+# Part #7 – Analyzing Your Trace Session using PerfView
+
+We open PerfView and find mytrace1&2
+
+![image](https://github.com/user-attachments/assets/5ef4769f-3c53-4e88-b9aa-e0d0a268af35)
+
+Open Both Files
+
+![image](https://github.com/user-attachments/assets/0652a393-e7d6-4111-abb6-6ee7d61a5d67)
+
+## Deliverable #9: You are required to find traces of usage in the mytrace1.etl for all of the following:
+
+1. Notepad.exe and the file named ETWLab2.txt that you saved.
 
 
+
+2. Cmd.exe and the ping command to google.com that you performed.
+3. Mspaint.exe and the file named ETWLab2.png that you saved.
