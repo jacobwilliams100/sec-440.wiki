@@ -152,3 +152,43 @@ Now we check our trace with ```logman query mytrace1 -ets```
 
 ![image](https://github.com/user-attachments/assets/03e5c80a-4a7e-48ad-9621-4c64a6a6cabb)
 
+## Deliverable #6: You are required to do the following (PLEASE READ CAREFULLY)
+
+ * 1. Create a new trace named “mytrace2”
+
+![image](https://github.com/user-attachments/assets/4ee89332-c7a6-439b-80c7-d90342d208cb)
+
+* 2. Use the same approach to update the trace with the PowerShell provider. You need to focus only on the “Pipeline of Commands” and the “-------/Operational” values, so make sure you find the correct summation for those two values.
+
+The "Pipeline of Commands" Keyword has the value ```0x0000000000000002```
+
+“-------/Operational” Keyword has the value of ```0x8000000000000000```
+
+If we add these, we get ```0x8000000000000002```
+
+so we assign this to mytrace2 with ```logman update mytrace2 -p  Microsoft-Windows-Powershell 0x8000000000000002 -ets```
+
+![image](https://github.com/user-attachments/assets/60317667-faa2-4c5a-9249-a348dfbbca79)
+ 
+* 3. Provide explanations and screenshots for all of your steps. (I have already been doing this)
+
+Running mytrace2 with  ```logman query mytrace2 -ets```
+
+![image](https://github.com/user-attachments/assets/905da90b-ebf3-4b4e-9961-1d184afdcdce)
+
+# Part #5 – Generating Some Events
+
+Creating ETWLAB3.txt (replaces ETWLAB2.txt in the lab because I already made ETWLAB2 while troubleshooting an earlier part)
+
+![image](https://github.com/user-attachments/assets/eaa73ced-f31f-45e5-9614-b443a4abdec3)
+
+Pinging google.com
+
+![image](https://github.com/user-attachments/assets/752c58c9-f561-4d66-a91a-a660344fc2d8)
+
+Making paint drawing ETWLab3.png
+
+Running malicious powershell cmdlet ```powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -Command "Get-Process" > processes.txt```
+
+![image](https://github.com/user-attachments/assets/a784d1cc-bc50-4287-a894-5ddf7b51d0f2)
+
