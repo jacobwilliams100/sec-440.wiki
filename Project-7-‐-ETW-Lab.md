@@ -232,7 +232,37 @@ Open Both Files
 
 1. Notepad.exe and the file named ETWLab2.txt that you saved.
 
+![image](https://github.com/user-attachments/assets/16733d96-a8af-4b54-9064-9c89731990c1)
 
+We do this by opening events, searching "notepad" in the text filter, and looking under File/CreateNewFile sidebar
+
+![image](https://github.com/user-attachments/assets/b1ffb5e1-c8ea-4636-8c9d-ee674ecedc5d)
+
+We do this by opening events, searching "ETWLAB3" in the text filter, and looking under File/CreateNewFile sidebar
 
 2. Cmd.exe and the ping command to google.com that you performed.
+
+I found this by entering "ping" in the text filter and searching the event types until I found events that seemed like they matched the ping I made earlier.
+
+![image](https://github.com/user-attachments/assets/c0fe7abf-966e-43a8-9d5b-20ee8d830a37)
+
 3. Mspaint.exe and the file named ETWLab2.png that you saved.
+
+I find the process for paint by entering "paint.exe" in the text filter bar and browsing the categories until I find the event that I believe corresponds to using paint.
+
+![image](https://github.com/user-attachments/assets/f4121ab2-acc1-47e3-8d9a-192cc8bd85b8)
+
+Essentially, I repeated this process of entering "ETWLAB3" in the Text Filter bar and looked under CreateNew File for the event that seemed to match the ETWLAB3.png file I created earlier. 
+
+![image](https://github.com/user-attachments/assets/578e37ac-aa94-4836-ae7f-2917e7f0efc7)
+
+## Deliverable #10: You are required to find PowerShell CmdLet traces of usage in the mytrace2.etl for all of the following:
+
+1. Get-Process cmdlet
+
+In the event viewer for mytrace2, once again we use the text filter, this time to look for events containing "Get-Process" and browse the categories until we find it
+
+![image](https://github.com/user-attachments/assets/0e2c4201-b4bb-4612-b732-f55a6dee2421)
+
+2. Hidden PowerShell
+
