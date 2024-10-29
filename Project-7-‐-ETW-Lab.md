@@ -180,15 +180,5 @@ Running mytrace2 with  ```logman query mytrace2 -ets```
 
 Creating ETWLAB3.txt (replaces ETWLAB2.txt in the lab because I already made ETWLAB2 while troubleshooting an earlier part)
 
-![image](https://github.com/user-attachments/assets/eaa73ced-f31f-45e5-9614-b443a4abdec3)
 
-Pinging google.com
-
-![image](https://github.com/user-attachments/assets/752c58c9-f561-4d66-a91a-a660344fc2d8)
-
-Making paint drawing ETWLab3.png
-
-Running malicious powershell cmdlet ```powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -Command "Get-Process" > processes.txt```
-
-![image](https://github.com/user-attachments/assets/a784d1cc-bc50-4287-a894-5ddf7b51d0f2)
 
