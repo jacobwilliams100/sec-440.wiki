@@ -252,3 +252,12 @@ In task scheduler on wks01, we can now see the ```PingBing``` fake network task 
 
 ![image](https://github.com/user-attachments/assets/6342afa8-cb7b-4ec4-ad03-94b4202d173b)
 
+CheckMe is here too, but it is failing due to an unknown file location. I think its because my command to set it up lacked quote marks around the location. I just fixed it manually here.
+
+![image](https://github.com/user-attachments/assets/792dfbfd-e50a-4161-ae87-e80c0fbe1510)
+
+![image](https://github.com/user-attachments/assets/700ea3b4-4fc0-4613-a8d3-1a4517199e19)
+
+![image](https://github.com/user-attachments/assets/2fa3afff-a4e9-4416-8c71-ec9c91a14f8a)
+
+Seems to be running properly now
