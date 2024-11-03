@@ -211,3 +211,11 @@ Now we will add autorun for this .exe to the Windows Registry with the following
 ## Deliverable 4.1 - Submit proof that you have both tasks performed successfully.
 
 ![image](https://github.com/user-attachments/assets/f3da740b-7d3e-470a-ad69-69d564097757)
+
+We log out and log back in
+
+![image](https://github.com/user-attachments/assets/62d696ef-5437-445b-b70d-e0b7fb77b4ef)
+
+
+
+Scheduled Tasks
