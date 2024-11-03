@@ -214,6 +214,8 @@ Now we will add autorun for this .exe to the Windows Registry with the following
 
 We log out and log back in
 
+We see that "OneDrive" has been added to the Users/Public Folder
+
 ![image](https://github.com/user-attachments/assets/62d696ef-5437-445b-b70d-e0b7fb77b4ef)
 
 
