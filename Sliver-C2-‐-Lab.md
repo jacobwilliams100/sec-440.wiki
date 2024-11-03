@@ -74,6 +74,10 @@ As we can see, it connects on the new port "12345"
 
 I feel like there is probably an easier and more convenient way to do this but I already spent a long time figuring out how to get this to work so I am moving on.
 
+https://sliver.sh/docs?name=Multi-player+Mode
+
+https://github.com/BishopFox/sliver/wiki/Daemon-Mode/62760f052edba557b974923b373b67ef2fa3731f
+
 ### 1.2 New Client
 
 We create a new client with ```new-operator -n simlab -l 10.0.5.110``` (don't use this IP, add your own)
