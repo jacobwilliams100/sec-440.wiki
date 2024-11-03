@@ -1,3 +1,5 @@
+### Initial Setup
+
 Initial Kali config
 
 ![{6A41E9E6-B13D-4622-8C80-873273F9AE18}](https://github.com/user-attachments/assets/3da6b2ff-6162-4026-911d-807dca0c6f62)
