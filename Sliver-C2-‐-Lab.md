@@ -58,12 +58,23 @@ Reload the config files with ```sliver-client import /home/champuser/simlab_10.0
 
 ![image](https://github.com/user-attachments/assets/17c4703f-b3cb-48ea-865f-1df2e945f219)
 
+Then we need to start the server in daemon mode, which is the only way to get it to load server.json. Daemon mode works a bit differently from just normally running the command in that it provides no interactive CLI for the server application, and runs multiplayer integrally on startup rather than as a startable job because the client is the only way to access.
 
-![image](https://github.com/user-attachments/assets/f1af47e9-c30f-4e9e-af66-abf55868857b)
+We do this with ```sliver-server daemon```
 
-Then we need to run sliver-server in daemon mode, which does not give us an interactive console. However, if we connect using a client, we can see that it is running on this new port 12345
+![image](https://github.com/user-attachments/assets/a4e4edaa-fdbd-43e9-a71f-315f860136f4)
 
+It should hang on this command because it is treating the program like a service
 
+Open a new terminal window and start up the client with ```sliver-client```
+
+![image](https://github.com/user-attachments/assets/2b3df4bf-2230-4ee7-ad60-423b9acbc5ce)
+
+As we can see, it connects on the new port "12345"
+
+![image](https://github.com/user-attachments/assets/2e386513-9d73-4b4b-8209-375a48ae38ed)
+
+I feel like there is probably an easier and more convenient way to do this but I already spent a long time figuring out how to get this to work so I am moving on.
 
 ### 1.2 New Client
 
