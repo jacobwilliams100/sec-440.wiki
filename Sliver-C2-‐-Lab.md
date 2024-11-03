@@ -102,6 +102,8 @@ and run the command ```file imp1.exe beacon1.exe```to check for the implants we 
 
 ![image](https://github.com/user-attachments/assets/17f00749-4462-4244-bceb-d67c931f3d8a)
 
+### Webserver startup
+
 Start up the web server with ```sudo python3 -m http.server 80```
 
 ![image](https://github.com/user-attachments/assets/bc4f997a-fbfd-4c3a-a7ca-564b80840ad4)
