@@ -72,8 +72,6 @@ Open a new terminal window and start up the client with ```sliver-client```
 
 As we can see, it connects on the new port "12345"
 
-![image](https://github.com/user-attachments/assets/2e386513-9d73-4b4b-8209-375a48ae38ed)
-
 I feel like there is probably an easier and more convenient way to do this but I already spent a long time figuring out how to get this to work so I am moving on.
 
 ### 1.2 New Client
