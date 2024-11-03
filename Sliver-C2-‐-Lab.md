@@ -261,3 +261,23 @@ CheckMe is here too, but it is failing due to an unknown file location. I think 
 ![image](https://github.com/user-attachments/assets/2fa3afff-a4e9-4416-8c71-ec9c91a14f8a)
 
 Seems to be running properly now
+
+### 4.4 Getting SYSTEM
+
+We execute our privileges to SYSTEM with ```getsystem```
+
+![image](https://github.com/user-attachments/assets/a2ab5c7b-0bfd-4080-b230-129d0ae950d7)
+
+NOTE: I needed to unjoin wks01 from the domain and repeat several of the above steps to get this to work!
+
+This should give us access to a new system session, switch to it
+
+![image](https://github.com/user-attachments/assets/bda3b0db-b658-4f86-af92-dd19841ec8a1)
+
+We're in!
+
+## Deliverable 4.3 - Submit proof that you have obtained SYSTEM on your Windows system.
+
+# Reflection
+
+This was probably my favorite lab yet. For once, 
