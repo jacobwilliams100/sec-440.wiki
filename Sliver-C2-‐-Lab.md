@@ -38,13 +38,32 @@ If it looks like this, it's ready to go!
 
 ## Deliverable #1.1 - What is the protocol and port number that the server is running on and can we change it to something different?
 
-The server is running using tcp on port 31337. The only way I could find to change it to another port was by editing ```/home/champuser/.sliver/configs/server.json```
+The server is running using tcp on port 31337. 
+
+The way I found to change port is a bit involved. 
+
+We need to edit ```/home/champuser/.sliver/configs/server.json```
 
 and change this value to the port that you want
+
+![image](https://github.com/user-attachments/assets/07ad5f4b-7e8a-4b34-8835-a6e8a2fc16b3)
+
+Then we must edit the client config file ```/home/champuser/simlab_10.0.5.110.cfg```
+
+Change this value to your desired port
+
+![image](https://github.com/user-attachments/assets/7cdcff01-1508-482c-98eb-4244e16fc9c7)
+
+Reload the config files with ```sliver-client import /home/champuser/simlab_10.0.5.110.cfg```
+
+![image](https://github.com/user-attachments/assets/17c4703f-b3cb-48ea-865f-1df2e945f219)
+
 
 ![image](https://github.com/user-attachments/assets/f1af47e9-c30f-4e9e-af66-abf55868857b)
 
 Then we need to run sliver-server in daemon mode, which does not give us an interactive console. However, if we connect using a client, we can see that it is running on this new port 12345
+
+
 
 ### 1.2 New Client
 
