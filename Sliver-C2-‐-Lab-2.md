@@ -50,9 +50,24 @@ I added user **jake** as a RDP user in wks1 just so I could get more than one re
 
 ### 1.2. Simulating an Administrator RDP Login
 
-We will be using Remote Desktop protocol to go in and find the Administrator's password hashes.
+We will be using Remote Desktop protocol to go into the domain and find the Administrator's password hashes.
 
 We will be using the ```jake``` user credentials to do this:
 * username: jake
 * password: f1$h3000
 
+**xfreerdp** will help us do this. 
+
+Let's use it to remote into **AD01** with ```xfreerdp /u:jake /p:f1$h3000 /w:1024 /h:768 /v:10.0.5.5:3389``` (10.0.5.5. is the ip address)
+
+NOTE: you may need to manually activate RDP on AD01 with Settings by going to Server Manager->Local Server->Remote Desktop, and jake must be a domain admin.
+
+![image](https://github.com/user-attachments/assets/93c8cf6c-3512-4c0c-bf91-a69bd510be32)
+
+On login, you should see something like this:
+
+![image](https://github.com/user-attachments/assets/0ad38875-70a3-4bf7-b084-6f4277e00618)
+
+enter Y and it should open the remote desktop window
+
+![image](https://github.com/user-attachments/assets/805b7790-f982-4e2c-84e6-e9b06e48d1be)
