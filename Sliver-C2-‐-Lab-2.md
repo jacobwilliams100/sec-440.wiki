@@ -82,3 +82,13 @@ enter Y and it should open the remote desktop window
 
 From the **sliver** shell, we will run some commands to perform some basic enumeration and see who has admin privileges
 
+run ```execute -o hostname``` to display the hostname
+
+run ```execute -o Net localgroup administrators```to see who has admin privileges
+
+![image](https://github.com/user-attachments/assets/71dc804d-c8d0-42f2-9efe-33a2ca65ba44)
+
+We can also see the status of Windows Defender with ```execute -o powershell Get-MpComputerStatus```
+
+![image](https://github.com/user-attachments/assets/069a8faa-4277-4773-a4b8-1146e6b896cc)
+
