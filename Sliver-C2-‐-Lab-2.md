@@ -98,4 +98,7 @@ Notice, **RealTimeProtectionEnabled** is **false** because I turned it off earli
 
 ## Deliverable #5 - Submit proof of your enumeration results.
 
-Shown in the last four screenshots.
+Shown in the last 3 screenshots.
+
+### 1.4. PsExec
+
