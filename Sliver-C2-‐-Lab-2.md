@@ -58,7 +58,9 @@ We will be using the ```jake``` user credentials to do this:
 
 **xfreerdp** will help us do this. 
 
-Let's use it to remote into **AD01** with ```xfreerdp /u:jake /p:f1$h3000 /w:1024 /h:768 /v:10.0.5.5:3389``` (10.0.5.5. is the ip address)
+Let's use it to remote into **AD01** with ```xfreerdp /u:jake /p:'f1$h3000' /w:1024 /h:768 /v:10.0.5.5:3389``` (10.0.5.5. is the ip address)
+
+NOTE: if you are having issues, try putting '' around the password, it appears that sometimes freerdp cannot read special characters properly without this.
 
 NOTE: you may need to manually activate RDP on AD01 with Settings by going to Server Manager->Local Server->Remote Desktop, and jake must be a domain admin.
 
@@ -70,4 +72,13 @@ On login, you should see something like this:
 
 enter Y and it should open the remote desktop window
 
-![image](https://github.com/user-attachments/assets/805b7790-f982-4e2c-84e6-e9b06e48d1be)
+![image](https://github.com/user-attachments/assets/8851f172-6318-4bef-b05e-8a08139f14c9)
+
+## Deliverable #4 - Submit proof of RDP access to your domain controller.
+
+![image](https://github.com/user-attachments/assets/53d0e110-c1cf-47e2-99b3-e20b63e8bd8c)
+
+### 1.3 Basic Enumeration
+
+From the **sliver** shell, we will run some commands to perform some basic enumeration and see who has admin privileges
+
