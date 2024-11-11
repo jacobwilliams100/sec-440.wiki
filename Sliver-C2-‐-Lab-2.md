@@ -30,14 +30,29 @@ Now we install **crowbar** with ```sudo apt install crowbar```
 
 ![image](https://github.com/user-attachments/assets/50361436-1081-4772-b96d-2a12d2806f8b)
 
-Now we will use it to brute-force the target Windows system. This command will run through the credentials in ```users.txt``` and ```passwords.txt``` until it finds a match that works. Make sure you enter your target machine's IP address.
+Now we will use it to brute-force the target Windows system. This command will run through the credentials in ```users.txt``` and ```passwords.txt``` until it finds a match that works. Make sure you enter your target machine's IP address. (and don't forget the subnet mask!)
 
 ```crowbar -b rdp -s <ip-address> -U users.txt -C passwords.txt```
 
 ## Deliverable #2 - Submit proof of your crowbar results
 
-![image](https://github.com/user-attachments/assets/9f93e58f-27ca-49a4-a993-15f2e7e94688)
+![image](https://github.com/user-attachments/assets/e4f4da29-9b57-4fef-9db9-3bd99d80a2c8)8)
 
-As we can see, we it found access to the ```Administrator``` account using the ```@dm1nistrator``` password.
+As we can see, we it found access to the ```Administrator``` account using the ```@dm1nistrator``` password, as well as the ```jake``` account with the ```f1$h3000``` password
 
-Now we will do this with **Hydra** instead. Run ```hydra -L users.txt -P passwords.txt <ip-address> rdp```
+Now we will do this with **Hydra** instead. It will do basically the same thing. Run ```hydra -L users.txt -P passwords.txt <ip-address> rdp```
+
+## Deliverable #3 - Submit proof of your hydra results.
+
+![image](https://github.com/user-attachments/assets/c674cd9c-6b8e-483e-96ac-4ada551cf8c3)
+
+I added user **jake** as a RDP user in wks1 just so I could get more than one result to appear.
+
+### 1.2. Simulating an Administrator RDP Login
+
+We will be using Remote Desktop protocol to go in and find the Administrator's password hashes.
+
+We will be using the ```jake``` user credentials to do this:
+* username: jake
+* password: f1$h3000
+
