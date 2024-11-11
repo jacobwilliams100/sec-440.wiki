@@ -92,3 +92,10 @@ We can also see the status of Windows Defender with ```execute -o powershell Get
 
 ![image](https://github.com/user-attachments/assets/069a8faa-4277-4773-a4b8-1146e6b896cc)
 
+Notice, **RealTimeProtectionEnabled** is **false** because I turned it off earlier.
+
+![image](https://github.com/user-attachments/assets/828ed5e7-2fde-4a7f-8072-39fa879be3a5)
+
+## Deliverable #5 - Submit proof of your enumeration results.
+
+Shown in the last four screenshots.
