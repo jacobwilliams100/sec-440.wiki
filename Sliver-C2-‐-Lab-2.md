@@ -361,6 +361,27 @@ I started by changing some settings in **Local Group Policy Editor** to allow th
 
 ![{900F5462-EF25-47EB-8363-EEEB5E15052C}](https://github.com/user-attachments/assets/cda0c4d7-1934-456c-94bf-b0132a50a3bc)
 
-Then go to Explorer->Rclick This PC->System Protection, turn Protection On for Disc C, go to "Configure" set usage to max, click "Apply".
+Then go to Explorer->Rclick This PC->System Protection, turn Protection On for Disc C, Then "Create" a Restore point
 
-![{97B29776-0565-4A3A-B4A0-C75C81CA4BC7}](https://github.com/user-attachments/assets/8322df67-4bf2-4604-bded-64dd04d1d1e0)
+you should be able to see it now in powershell with ```vssadmin list shadows```
+
+![{D86225BF-2BFE-4A73-A1F5-1C4E1B367879}](https://github.com/user-attachments/assets/77ed6969-f2e0-4ac1-af3f-4fa9bf18b736)
+
+EDIT: I figured out how to run the script, so I will do this the correct way too. Run ```Powershell.exe -noexit -ExecutionPolicy Bypass -File .\LoadObfuscatedScript.ps1 .\create-vsc.ps1 PASSWORD``` (but replace PASSWORD with the "LoadScripts File" password from the top of the document)
+
+![{D37ADDA5-D235-4BAB-BB22-DAA55D81F92F}](https://github.com/user-attachments/assets/6062e4fe-e9cc-4f51-b75f-cee808c0bcfb)
+
+Now we have a second shadow copy, created by script
+
+![{21935152-3656-4135-A8CF-FBCBA1E9B65F}](https://github.com/user-attachments/assets/60f09f19-e5a3-4fef-ae1d-bff7ac8b7b88)
+
+## Deliverable #11 - Submit proof of successfully creating a Volume Shadow on your testing system.
+
+![{8C2E12E0-14A0-4094-B670-16A1C9C52BCC}](https://github.com/user-attachments/assets/ae21e1a9-3d21-41fd-8c75-be8724530ac5)
+
+### 3.2. Impact "Dropping a Ransomware" 
+
+First, we load our ransomware module with ```.\LoadObfuscatedScript.ps1 ObfRansomSimulation1.ps1 PASSWORD``` (once again, switch PASSWORD for the one in the document)
+
+![{0EFB7E94-1C2B-4B18-8AF7-EBBCACD3C572}](https://github.com/user-attachments/assets/c3b024e0-a48c-458b-9cd7-bc530cacf22a)
+
