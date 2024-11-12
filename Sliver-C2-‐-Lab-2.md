@@ -152,3 +152,9 @@ It will take a minute to load, but you should eventually get output like this:
 If you scroll through this list, you will see that Mimikatz has has extracted passwords and hashes for accounts on the system. That is cool, but also scary!
 
 ![image](https://github.com/user-attachments/assets/0030e3a9-be3c-4957-847f-d0b20eed6f30)
+
+![image](https://github.com/user-attachments/assets/a6f7e7ca-b4ce-4161-bb1e-83b65c047560)
+
+## Deliverable #7 - Submit proof of successfully running Mimikatz.
+
+View last 3 screenshots.
