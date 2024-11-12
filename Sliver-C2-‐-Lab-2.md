@@ -385,3 +385,30 @@ First, we load our ransomware module with ```.\LoadObfuscatedScript.ps1 ObfRanso
 
 ![{0EFB7E94-1C2B-4B18-8AF7-EBBCACD3C572}](https://github.com/user-attachments/assets/c3b024e0-a48c-458b-9cd7-bc530cacf22a)
 
+Then run the ransomware on your user's **documents** folder with:
+
+```Encrypt-Directory -DirectoryPath C:\Users\<username>\Documents```
+
+![{EB48253A-0B4E-44AC-AB4A-BB9B02C97A51}](https://github.com/user-attachments/assets/2a52ccfd-6ca0-4de3-902f-0f4ee0f67bd5)
+
+If we check the folder, we can see that the soda.txt text file I create there has been encrypted and is unreadable.
+
+![{733A2B5F-C499-4056-BA12-5BFB14450892}](https://github.com/user-attachments/assets/7b42b4ce-e3aa-4f3f-b995-d759f6a46ac0)
+
+![{650A8B21-D05D-45B5-A685-1A1D48D579ED}](https://github.com/user-attachments/assets/3dca82bf-ee37-4ab2-96ca-f283a415b675)
+
+We can decrypt it with ```Decrypt-Directory -DirectoryPath C:\Users\jake\Documents```
+
+When prompted, enter the Encryption Key (Base64) and Encryption IV (Base64) Values. You need to get these 100% right or else it will not decrypt
+
+![{697E455F-B5E9-4A9C-9133-6C21F02A3145}](https://github.com/user-attachments/assets/c4529b05-8511-4c17-ba31-31adeed71cd4)
+
+soda.txt is now decrypted and readable again
+
+![{98D8B33B-C1CD-4043-B1CB-5EBB0EBEE223}](https://github.com/user-attachments/assets/b4545ba1-e444-4a7c-81fd-a8a3ebef05a0)
+
+![{5275B182-82BF-4A20-92D2-5646789801C8}](https://github.com/user-attachments/assets/9752d395-4d7e-4370-ad58-1f2c2146684b)
+
+## Deliverable #12 - Submit proof of successfully Encrypting and Decrypting files using the Ransomware Module.
+
+See last 6 screenshots
