@@ -355,7 +355,7 @@ Next, we will use ```create-vsc.ps1``` to generate a Volume Shadow Copy on your 
 
 ![image](https://github.com/user-attachments/assets/c221e010-cf01-4fb0-a085-05da104f956a)
 
-My download ed ```create-vsc.ps1``` script didn't seem to be working right, so I just created a shadow copy manually.
+I was using ```create-vsc.ps1``` script wrong at first, so I just created a shadow copy manually.
 
 I started by changing some settings in **Local Group Policy Editor** to allow the creation of shadow copies
 
@@ -412,3 +412,7 @@ soda.txt is now decrypted and readable again
 ## Deliverable #12 - Submit proof of successfully Encrypting and Decrypting files using the Ransomware Module.
 
 See last 6 screenshots
+
+# Task #5 – Lessons Learned (Reflection)
+
+I found this lab to be very instructive. I really enjoyed getting to learn such a broad range of intrusion tools alongside learning more about Sliver C2. Now that I have a basic understanding of intrusion tools, I feel that I have a better idea on how to keep networks and domains secure. My favorite part was 
