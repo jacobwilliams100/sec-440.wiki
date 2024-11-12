@@ -355,4 +355,12 @@ Next, we will use ```create-vsc.ps1``` to generate a Volume Shadow Copy on your 
 
 ![image](https://github.com/user-attachments/assets/c221e010-cf01-4fb0-a085-05da104f956a)
 
-My download didn't seem to be working right, so I just created a shadow copy manually.
+My download ed ```create-vsc.ps1``` script didn't seem to be working right, so I just created a shadow copy manually.
+
+I started by changing some settings in **Local Group Policy Editor** to allow the creation of shadow copies
+
+![{900F5462-EF25-47EB-8363-EEEB5E15052C}](https://github.com/user-attachments/assets/cda0c4d7-1934-456c-94bf-b0132a50a3bc)
+
+Then go to Explorer->Rclick This PC->System Protection, turn Protection On for Disc C, go to "Configure" set usage to max, click "Apply".
+
+![{97B29776-0565-4A3A-B4A0-C75C81CA4BC7}](https://github.com/user-attachments/assets/8322df67-4bf2-4604-bded-64dd04d1d1e0)
