@@ -271,4 +271,6 @@ move it to ```/var/www/html```
 
 ![image](https://github.com/user-attachments/assets/e19eb116-0fc8-4daa-b848-4956f07254db)
 
-Back in the **sliver-client** session, upload ```upload.ps1``` to **wks01** with ``` upload '/home/champuser/Public/upload.ps1` `C:\Users\Public\Documents\up.ps1` ```
+Back in the **sliver-client** session, upload ```upload.ps1``` to **wks01** with ``` upload '/home/champuser/Public/upload.ps1' 'C:\Users\Public\Documents\up.ps1' ```
+
+![image](https://github.com/user-attachments/assets/0fbfedda-104f-4110-81e7-3c07fdb0b0cb)
