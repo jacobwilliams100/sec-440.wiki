@@ -50,6 +50,8 @@ Then, check the installed version of zeek with ```zeek --version
 
 ![image](https://github.com/user-attachments/assets/ac2ff350-7afb-4684-b2e9-028a83029631)
 
+Zeek 6.0.8 is installed
+
 # Part #2 – Capturing and Analyzing Network Traffic
 
 Let's start a capture with ```sudo /opt/zeek/bin/zeek -i <interface> –C -w traffic.pcap```
@@ -58,8 +60,6 @@ Let's start a capture with ```sudo /opt/zeek/bin/zeek -i <interface> –C -w tra
 
 HINT: if you don't know what your interface is called, you can find it with ```ifconfig```
 
-While the capture is running, open another terminal and ```ping google.com```
+While the capture is running, open another SSH session in another terminal and ```ping google.com```
 
-
-
-While the capture is running
+Then end the c
