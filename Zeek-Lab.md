@@ -25,6 +25,30 @@ update with ```sudo apt update``` and install with ```sudo apt install zeek-6.0`
 
 ![image](https://github.com/user-attachments/assets/e1c31496-ff14-4849-99e9-c67ea0ad7935)
 
+We need to create a new directory ```/traffic``` with ```mkdir ~/traffic```
+
+![image](https://github.com/user-attachments/assets/2a6b5025-bb5c-4c7d-8f18-37fdfdfee916)
+
+Now we need to edit the .bashrc config file with ```nano ~/.bashrc```
+
+Then add these lines to the bottom of the file:
+
+```
+PATH=$PATH:/opt/zeek/bin
+export PATH
+```
+
+![image](https://github.com/user-attachments/assets/d3517cd8-5cd3-4fe3-9229-6e575437f122)
+
+Then save and exit
+
+Then reload .bashrc with ```source ~/.bashrc```
+
+Then, check the installed version of zeek with ```zeek --version
+
+## Deliverable #1.1 – Show the version number of Zeek after installing it on your Linux system
+
+![image](https://github.com/user-attachments/assets/ac2ff350-7afb-4684-b2e9-028a83029631)
 
 # Part #2 – Capturing and Analyzing Network Traffic
 
