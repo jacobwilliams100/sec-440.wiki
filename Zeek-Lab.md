@@ -26,3 +26,16 @@ update with ```sudo apt update``` and install with ```sudo apt install zeek-6.0`
 ![image](https://github.com/user-attachments/assets/e1c31496-ff14-4849-99e9-c67ea0ad7935)
 
 
+# Part #2 – Capturing and Analyzing Network Traffic
+
+Let's start a capture with ```sudo /opt/zeek/bin/zeek -i <interface> –C -w traffic.pcap```
+
+![image](https://github.com/user-attachments/assets/14209214-caad-4d43-87e8-fc27d595850d)
+
+HINT: if you don't know what your interface is called, you can find it with ```ifconfig```
+
+While the capture is running, open another terminal and ```ping google.com```
+
+
+
+While the capture is running
