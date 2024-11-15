@@ -17,4 +17,12 @@ From here, add the source for Zeek to your repositories with ```echo 'deb http:/
 
 Then download Zeek with ```curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null```
 
+![image](https://github.com/user-attachments/assets/6e11fa1f-8804-4fee-a23d-98f4b060e74b)
+
 update with ```sudo apt update``` and install with ```sudo apt install zeek-6.0```
+
+![image](https://github.com/user-attachments/assets/3d63dfd5-525c-44d6-96b5-432db0dedae8)
+
+![image](https://github.com/user-attachments/assets/e1c31496-ff14-4849-99e9-c67ea0ad7935)
+
+
