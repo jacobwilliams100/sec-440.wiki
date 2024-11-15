@@ -54,12 +54,25 @@ Zeek 6.0.8 is installed
 
 # Part #2 – Capturing and Analyzing Network Traffic
 
+Start by navigating to the ~/traffic directory with ```cd traffic```
+
 Let's start a capture with ```sudo /opt/zeek/bin/zeek -i <interface> –C -w traffic.pcap```
 
-![image](https://github.com/user-attachments/assets/14209214-caad-4d43-87e8-fc27d595850d)
+![image](https://github.com/user-attachments/assets/759f85df-5969-456d-a0db-29753560b4f1)
 
 HINT: if you don't know what your interface is called, you can find it with ```ifconfig```
 
-While the capture is running, open another SSH session in another terminal and ```ping google.com```
+While the capture is running, open another SSH session in another terminal and ```ping google.com``` (cancel it after a few hits)
 
-Then end the c
+![image](https://github.com/user-attachments/assets/31ff8e24-4247-49c2-bc2f-4b36a8c0bbd4)
+
+Then end the capture on the first terminal with ```ctrl+c```
+
+![image](https://github.com/user-attachments/assets/cec02511-8265-430f-bad5-bbfbf1f566b9)
+
+Now run ```file traffic.pcap```
+
+## Deliverable #2.1 – Run the Linux ‘file’ command against the traffic.pcap file and provide a screenshot of the result.
+
+![image](https://github.com/user-attachments/assets/123a5030-fcfe-4442-a787-2cfbd6cee691)
+
