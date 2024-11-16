@@ -77,3 +77,30 @@ Now run ```file traffic.pcap```
 ![image](https://github.com/user-attachments/assets/123a5030-fcfe-4442-a787-2cfbd6cee691)
 
 Now we will analyze the capture file, use this command: ```sudo /opt/zeek/bin/zeek –Cr traffic.pcap```
+
+![image](https://github.com/user-attachments/assets/4d43f0fc-033b-437e-abf1-0c1e7586b435)
+
+See the new files created with ``ls```
+
+## Deliverable #2.2 – How many files were created, and what do they represent?
+
+![image](https://github.com/user-attachments/assets/3c566da2-5149-4a0b-b1a8-f0b2f146f97d)
+
+4 new files were created:
+
+* conn.log - connection summaries
+
+* dns.log - DNS requests and responses
+
+* packet_filter.log - packet filter configuration and behavior
+
+* reporter.log - errors and warnings
+
+Do ```cat conn.log | column -t | less -S``` to view the whole table in a readable way
+
+![image](https://github.com/user-attachments/assets/5db3f832-4f6c-40f5-8b86-69794d4178fa)
+
+## Deliverable #2.3 – Check the contents of the “conn.log” file. What does the headers in the file mean, and what do values such as (ts, uid, id.orig_h, id.orig_p, etc) represent?
+
+
+
