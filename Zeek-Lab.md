@@ -76,3 +76,4 @@ Now run ```file traffic.pcap```
 
 ![image](https://github.com/user-attachments/assets/123a5030-fcfe-4442-a787-2cfbd6cee691)
 
+Now we will analyze the capture file, use this command: ```sudo /opt/zeek/bin/zeek –Cr traffic.pcap```
