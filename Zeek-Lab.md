@@ -104,7 +104,7 @@ Do ```cat conn.log | column -t | less -S``` to view the whole table in a readabl
 
 For some reason, the column labels were offset each one to the right, so to read it, we need to look at the columns one to the left of the label.
 
-Headers:
+**Headers:**
 
 * #separator - The character used to separate fields in the log.
 
@@ -124,7 +124,7 @@ Headers:
 
 * #close - timestamp of when the recording ended
 
-Value Fields:
+**Value Fields:**
 
 * ts - timestamp of connection
 
@@ -168,3 +168,22 @@ Value Fields:
 
 * tunnel_parents - Connection from which current connection originates (used with encapsulation and tunneling)
 
+This is a LOT of info! let's cut it down to a smaller amount of information with **zeek-cut** 
+
+do: ```cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto```
+
+## Deliverable #2.4 – What are the results displayed, and how could we add to those results the duration and a unique identifier for each entry?
+
+![image](https://github.com/user-attachments/assets/c8b39edf-d974-4e5b-801f-655137b0746e)
+
+What we get is the originating IP, originating port, responding IP, responding port, and protocol for each connection, in that order.
+
+If we wanted to add duration, we simply need to add ```uid``` and ```duration``` to the command string.
+
+The command that lists all seven of these fields would look something like this:
+
+```cat conn.log | zeek-cut uid id.orig_h id.orig_p id.resp_h id.resp_p proto duration```
+
+![image](https://github.com/user-attachments/assets/7d7e6b33-9f3f-47a7-8441-ca1bc53d9081)
+
+Now we will create a new capture 
