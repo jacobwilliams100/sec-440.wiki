@@ -98,9 +98,73 @@ See the new files created with ``ls```
 
 Do ```cat conn.log | column -t | less -S``` to view the whole table in a readable way
 
-![image](https://github.com/user-attachments/assets/5db3f832-4f6c-40f5-8b86-69794d4178fa)
-
 ## Deliverable #2.3 – Check the contents of the “conn.log” file. What does the headers in the file mean, and what do values such as (ts, uid, id.orig_h, id.orig_p, etc) represent?
 
+![image](https://github.com/user-attachments/assets/5db3f832-4f6c-40f5-8b86-69794d4178fa)
 
+For some reason, the column labels were offset each one to the right, so to read it, we need to look at the columns one to the left of the label.
+
+Headers:
+
+* #separator - The character used to separate fields in the log.
+
+* #set_separator - character used to separate multiple values within a single field
+
+* #empty_field - character used to designate empty or void field
+
+* #unset_field - character used to specify when a field is not applicable
+
+* #path - specifies what type of log file is is (conn in this place)
+
+* #open - timestamp of when the recording started
+
+* #fields - the types of data contained within the log
+
+* #types - the form the data takes (count, string, etc)
+
+* #close - timestamp of when the recording ended
+
+Value Fields:
+
+* ts - timestamp of connection
+
+* uid - unique string of characters assigned for connection to identify it
+
+* id.orig_h - IP address of the machine that initiated the connection
+
+* id.orig_p - port number on the originating machine
+
+* id.resp_h - responding IP address
+
+* id.resp_p - port number of the responding host
+
+* proto - protocol #
+
+* service - function associated with the connection if possible (ex DNS)
+
+* duration - duration of connection in seconds
+
+* orig_bytes - Number of bytes sent by originating host
+
+* resp_bytes - Number of bytes sent by responding host
+
+* conn_state - state of the connection 
+
+* local_orig - Whether the originating host is on the same network as the monitored network
+
+* local_resp - Whether the responding host is on the same network as the monitored network
+
+* missed_bytes - Number of bytes lost
+
+* history - String representing events/states connection went through
+
+* orig_pkts - Number of packets sent by originating host
+
+* orig_ip_bytes - Number of bytes sent by originating host
+
+* resp_pkts - Number of packets sent by responding host
+
+* resp_ip_bytes - Number of bytes sent by responding host
+
+* tunnel_parents - Connection from which current connection originates (used with encapsulation and tunneling)
 
