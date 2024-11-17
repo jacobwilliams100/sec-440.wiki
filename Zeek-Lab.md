@@ -186,4 +186,10 @@ The command that lists all seven of these fields would look something like this:
 
 ![image](https://github.com/user-attachments/assets/7d7e6b33-9f3f-47a7-8441-ca1bc53d9081)
 
-Now we will create a new capture 
+Now we will create a new capture, this time instead of just pinging google.com, we will also:
+
+* ping champlain.edu
+
+* curl ashemery.com
+
+* Download the SysInternal suite (use ```wget https://download.sysinternals.com/files/SysinternalsSuite.zip```)
