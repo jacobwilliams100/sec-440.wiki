@@ -190,6 +190,13 @@ Now we will create a new capture, this time instead of just pinging google.com, 
 
 * ping champlain.edu
 
-* curl ashemery.com
+* curl ashemery.com (```curl https://ashemery.com/index.html```)
 
 * Download the SysInternal suite (use ```wget https://download.sysinternals.com/files/SysinternalsSuite.zip```)
+
+![image](https://github.com/user-attachments/assets/def91648-b889-455b-8998-75cf69754908)
+
+![image](https://github.com/user-attachments/assets/2ae76ce4-fe36-472d-8137-7d441cf2399d)
+
+![image](https://github.com/user-attachments/assets/3374bb10-14e6-4383-95a5-5e36247ee5df)
+
