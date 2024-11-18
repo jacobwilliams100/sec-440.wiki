@@ -288,10 +288,29 @@ ZeekControl deploy will do the following things:
 * Restarts Zeek Service
 * Updates configuration (applying any changes made to config and script files)
 
+![image](https://github.com/user-attachments/assets/a32ef692-1925-447e-936c-a7b73bd1b5b5)
+
 ### 4. Where is the zeekbase and zeekscriptdir for Zeek
+
+We find this with ```config```
+
+![image](https://github.com/user-attachments/assets/34dbf8a6-5228-4eb0-a2f2-9fd252046cd1)
+
+zeekbase is at /opt/zeek
+
+zeekscriptdir is at /opt/zeek/share/zeek
 
 ### 5. What is the running version of Zeek
 
+This is also found with ```config```
+
+![image](https://github.com/user-attachments/assets/20f4f25a-86d8-4995-b60e-3e3bc23efbf9)
+
+
 ### 6. Where are the logs of Zeek stored
 
+Also found with ```config```
 
+![image](https://github.com/user-attachments/assets/eb6420bb-20d1-433e-9fe5-489a5bc367ab)
+
+The location is /opt/zeek/logs
