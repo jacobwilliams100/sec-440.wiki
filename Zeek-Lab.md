@@ -223,7 +223,11 @@ To start the ZeekControl shell, do ```sudo /opt/zeek/bin/zeekctl``` (the sudo is
 ![image](https://github.com/user-attachments/assets/57415152-bc12-4a92-b686-650d9e86bc1c)
 
 ## Deliverable #3.1 – What are the results for the following:
+
 ### 1. Status of Zeek
+
+
+
 ### 2. Type of deployment
 ### 3. Where is it running
 ### 4. When did it start
