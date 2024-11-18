@@ -200,3 +200,33 @@ Now we will create a new capture, this time instead of just pinging google.com, 
 
 ![image](https://github.com/user-attachments/assets/3374bb10-14e6-4383-95a5-5e36247ee5df)
 
+## Deliverable #2.5 – Where did you find the details for the domains you accessed in your testing? Provide answers for each of the three tests you made at the beginning of this part of the lab.
+
+The key to finding domain details lies in one of the other zeek files, ```dns.log```
+
+![image](https://github.com/user-attachments/assets/74f18b08-ec3d-427d-a41a-f3fe7c51d602)
+
+We can use ```zeek-cut``` against this file as well. Say we only want to look at timestamp, uid, protocol, domain name, query type number, query type name, and result of query (in that order)
+
+We will use ```cat dns.log | zeek-cut ts uid proto query qtype qtype_name rcode_name | column -t -s $'\t'``` (the bit on the end is to fix the formatting)
+
+![image](https://github.com/user-attachments/assets/6b100f69-ec26-4964-b8e5-514a58985dd5)
+
+Here, we can see a bit of domain data about the four domains we interacted with during the test session: google.com, champlain.edu, ashemery.com, and download.sysinternals.com
+
+# Part #3 – Configuring Zeek using ZeekControl
+
+We can control Zeek by invoking it directly from the Linux Terminal like this, but we can also control it using the **ZeekControl shell** which is more convenient and offers a more advanced feature set.
+
+To start the ZeekControl shell, do ```sudo /opt/zeek/bin/zeekctl``` (the sudo is necessary)
+
+![image](https://github.com/user-attachments/assets/57415152-bc12-4a92-b686-650d9e86bc1c)
+
+## Deliverable #3.1 – What are the results for the following:
+### 1. Status of Zeek
+### 2. Type of deployment
+### 3. Where is it running
+### 4. When did it start
+
+
+
