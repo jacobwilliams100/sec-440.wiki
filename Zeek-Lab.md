@@ -228,13 +228,70 @@ To start the ZeekControl shell, do ```sudo /opt/zeek/bin/zeekctl``` (the sudo is
 
 run ```status```
 
-![image](https://github.com/user-attachments/assets/dffa7fdb-d5d0-46df-b202-fd73afa05a50)
+![image](https://github.com/user-attachments/assets/e3fc5a4f-d911-45e7-948c-a229729ae788)
+
+The status is **stopped**
 
 ### 2. Type of deployment
 
+run ```nodes```
+
+![image](https://github.com/user-attachments/assets/a465a2ba-ae7c-4bf0-b372-e40bc4cc5c63)
+
+The deployment type is **standalone**
 
 ### 3. Where is it running
+
+We enter ```config```
+
+![image](https://github.com/user-attachments/assets/dac56b7b-7cf7-4ec1-b23e-176faf9d0222)
+
+![image](https://github.com/user-attachments/assets/d8586957-4a28-4783-9d0a-77603120f129)
+
+Zeek runs from ```/opt/zeek/bin/zeek```
+
 ### 4. When did it start
 
+If we **deploy** zeek from the ZeekControl command prompt with ```deploy```, then run ```status``` again, it will tell us when the capture started
+
+![image](https://github.com/user-attachments/assets/9ae9a951-8fd3-42dc-a5ec-4916cbd77cc2)
+
+NOTE: to make this work I needed to modify ```/opt/zeek/etc/node.cfg``` and change the ```interface``` to ```ens160```
+
+![image](https://github.com/user-attachments/assets/c6b08916-a8c8-4ff5-b555-294fb3a50f87)
+
+## Deliverable #3.2 – Answer based on that the following:
+
+You can also use the ```help``` command to learn more about other commands
+
+![image](https://github.com/user-attachments/assets/0558abbf-732e-4a74-b2d9-c783618d5eee)
+
+
+### 1. Print the disk usage stats
+
+Use ```df```
+
+![image](https://github.com/user-attachments/assets/806857ad-a61b-48ed-b40a-6962a11017b1)
+
+### 2. What scripts are currently loaded
+
+Use ```scripts```
+
+![image](https://github.com/user-attachments/assets/e72cb509-4cfd-487c-ab01-d97065a10fe6)
+
+plus many more
+
+### 3. What does the deploy command do
+
+ZeekControl deploy will do the following things:
+* If deploying for the first time: Performs initial setup, starts Zeek
+* Restarts Zeek Service
+* Updates configuration (applying any changes made to config and script files)
+
+### 4. Where is the zeekbase and zeekscriptdir for Zeek
+
+### 5. What is the running version of Zeek
+
+### 6. Where are the logs of Zeek stored
 
 
