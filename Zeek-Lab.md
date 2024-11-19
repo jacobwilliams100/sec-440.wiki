@@ -404,5 +404,14 @@ However, the HTTP ones have readable data about system configurations and networ
 
 We can identify the files by looking in their names for protocol and (in the case of HTTP) reading the contents manually.
 
-The key to finding out where it was downloaded from lies in the file ```file.log```
+We can identify each file by the string of characters at the end of its name, this is its **uid**. This is also the key to figuring out where it was downloaded from.
 
+If we look in another of the log files, ```files.log``` we can get more detailed information about the files. To put it in a readable format, do ```column -t files.log | less -S```
+
+Be wary that all the columns will be offset one to the left like earlier.
+
+If we look under the ```id.orig_h``` field, we can see the packet's originating IP address (where it was downloaded from).
+
+We can match the entries in ```files.log``` to the files themselves in ```/extract_files/```
+
+![image](https://github.com/user-attachments/assets/1528834a-5178-4457-b475-6b505e1ac454)
