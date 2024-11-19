@@ -349,3 +349,60 @@ Then change to the directory with Trickbot-infection-on-single-host
 And run ```sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-on-single-host.pcap```
 
 ## Deliverable #4.1 – After running the previous command, what changed in the directory where the results are stored?
+
+![image](https://github.com/user-attachments/assets/fb8fdc56-5dd1-4ea1-ae5d-d3e726a1f14e)
+
+Running zeek created new files in both directories.
+
+For Trickbot-infection-on-single-host.pcap...
+* conn.log
+* dns.log
+* files.log
+* http.log
+* packet_filter.ing.log
+* pe.log
+* ssl.log
+* x509.log
+
+For Trickbot-infection-in-AD-environment.pcap...
+* analyzer.log
+* dce_rpc.log
+* files.log
+* kerberos.log
+* packet_filtering.log
+* smb_files.log
+* ssl.log
+* x509.log
+* conn.log
+* dns.log
+* http.log
+* ntlm.log
+* pe.log
+* smb_mapping.log
+* weird.log
+* plus a new folder of extracted files
+
+![image](https://github.com/user-attachments/assets/ce04f4b2-5a54-4fa2-a56c-0df576e451fc)
+
+## Deliverable #4.2 – How can we check what file types are extracted?
+
+For the log files, we can tell that they are log files by the ```.log``` file extension.
+
+For the extracted files in ~/environment/extract_files, they have no file extensions. But if we poke around in a few, we can see that they are raw network captures of the listed protocols (HTTP, SSL, SMB)
+
+Naturally, the SSL and SMB ones are pretty unreadable due to encryption
+
+![image](https://github.com/user-attachments/assets/0d9c186a-390b-42db-b6bd-b46e99121ae2)
+
+![image](https://github.com/user-attachments/assets/563b8fff-9a17-4b18-8959-4ec33797afc4)
+
+However, the HTTP ones have readable data about system configurations and network connections that we can analyze
+
+![image](https://github.com/user-attachments/assets/3a761c16-6acc-4f90-8c3c-0955afefb235)
+
+## Deliverable #4.3 How can we identify each file and from where it was downloaded?
+
+We can identify the files by looking in their names for protocol and (in the case of HTTP) reading the contents manually.
+
+The key to finding out where it was downloaded from lies in the file ```file.log```
+
