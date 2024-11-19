@@ -306,6 +306,7 @@ This is also found with ```config```
 
 ![image](https://github.com/user-attachments/assets/20f4f25a-86d8-4995-b60e-3e3bc23efbf9)
 
+Version is 2.5.0-24
 
 ### 6. Where are the logs of Zeek stored
 
@@ -314,3 +315,37 @@ Also found with ```config```
 ![image](https://github.com/user-attachments/assets/eb6420bb-20d1-433e-9fe5-489a5bc367ab)
 
 The location is /opt/zeek/logs
+
+Now, we exit the ZeekControl shell with ```exit```
+
+![image](https://github.com/user-attachments/assets/108af2f2-6fa2-4414-8f9a-82602c116d76)
+
+# Part #4 - Using Zeek Scripts
+
+Zeek can run custom-made scripts for more advanced features. In this section, we will run a script to extract all the files that were seen within the Pcap. Old zeek secripts use the ```.bro``` extensions and new ones use ```.zeek```
+
+On xubuntu-lan, use Firefox to download the four zip files from here: https://drive.google.com/drive/u/1/folders/1aiiRUa1Iy6SejtSYYiaR4wPn8wwwlvO9
+
+![image](https://github.com/user-attachments/assets/1a28cd0e-433d-4d20-8b69-9a5494f20bbd)
+
+Then move each to a separate directory and unzip
+
+![image](https://github.com/user-attachments/assets/b71449ad-4dc7-4cf5-a28a-50331203da3d)
+
+You may need to install unzip with ```sudo apt install unzip```
+
+Now, back on the ssh session from kali, navigate to ```/home/champuser/environment``` (or wherever you put the infection-in-AD-environment file)
+
+![image](https://github.com/user-attachments/assets/f0cdc94a-b672-425b-af01-4c5d5bb61120)
+
+and run ```sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-in-AD-environment.pcap extract-all-files.zeek```
+
+![image](https://github.com/user-attachments/assets/20e047a9-dd47-4ef9-b1f6-d217cc7e809f)
+
+Then change to the directory with Trickbot-infection-on-single-host
+
+![image](https://github.com/user-attachments/assets/83b5c6aa-6907-49c3-91ec-8df1582de9a0)
+
+And run ```sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-on-single-host.pcap```
+
+## Deliverable #4.1 – After running the previous command, what changed in the directory where the results are stored?
