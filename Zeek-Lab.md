@@ -428,3 +428,10 @@ Install Hydra with ```sudo apt install hydra```
 
 ![image](https://github.com/user-attachments/assets/438b6da4-bed9-403f-8985-b8a6c49d7f4b)
 
+Create users.txt and passwords.txt (make sure you have at least one legitimate combination)
+
+![image](https://github.com/user-attachments/assets/ea50faae-5ae4-44b9-b44b-8d749e44d270)
+
+Now run hydra against **wks1** using **users.txt** and **passwords.txt**
+
+![image](https://github.com/user-attachments/assets/ee11e0e0-7640-4b11-b8c8-b4c74a0fa88c)
