@@ -432,6 +432,14 @@ Create users.txt and passwords.txt (make sure you have at least one legitimate c
 
 ![image](https://github.com/user-attachments/assets/ea50faae-5ae4-44b9-b44b-8d749e44d270)
 
-Now run hydra against **wks1** using **users.txt** and **passwords.txt**
+Start a new capture
+
+![{10BBCE19-A3BA-4D0C-A10E-11CA4DB3635B}](https://github.com/user-attachments/assets/093a18a0-f636-4417-8861-8eb5fd505a2c)
+
+Now in another window, run hydra against **wks1** using **users.txt** and **passwords.txt**
 
 ![image](https://github.com/user-attachments/assets/ee11e0e0-7640-4b11-b8c8-b4c74a0fa88c)
+
+Then stop the capture
+
+![{1C600B2A-6681-4DE6-9F63-686122FB041A}](https://github.com/user-attachments/assets/4f7c2292-070b-4976-9166-27a63062b366)
