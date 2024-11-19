@@ -420,7 +420,11 @@ We can match the entries in ```files.log``` to the files themselves in ```/extra
 
 In this section, we will redo some of the attacks from the [Sliver C2 - Part 2 Lab](https://github.com/jacobwilliams100/sec-440/wiki/Sliver-C2-%E2%80%90-Lab-2) to generate some traffic for us to analyze using Zeek.
 
-Since I already had sliver and the other tools on my Kali box, I just decided to install Zeek on the Kali box to make this a bit easier.
-
 ## Task #1 - You are required to redo the RDP Brute Force Attack
+
+We will do this with **Hydra**
+
+Install Hydra with ```sudo apt install hydra```
+
+![image](https://github.com/user-attachments/assets/438b6da4-bed9-403f-8985-b8a6c49d7f4b)
 
