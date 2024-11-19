@@ -415,3 +415,12 @@ If we look under the ```id.orig_h``` field, we can see the packet's originating 
 We can match the entries in ```files.log``` to the files themselves in ```/extract_files/```
 
 ![image](https://github.com/user-attachments/assets/1528834a-5178-4457-b475-6b505e1ac454)
+
+# Part #5 - Sliver C2 Traffic Analysis
+
+In this section, we will redo some of the attacks from the [Sliver C2 - Part 2 Lab](https://github.com/jacobwilliams100/sec-440/wiki/Sliver-C2-%E2%80%90-Lab-2) to generate some traffic for us to analyze using Zeek.
+
+Since I already had sliver and the other tools on my Kali box, I just decided to install Zeek on the Kali box to make this a bit easier.
+
+## Task #1 - You are required to redo the RDP Brute Force Attack
+
