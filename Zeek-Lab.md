@@ -464,6 +464,7 @@ We can also find information about RDP encryption in ```ssl.log```
 
 ![{2475C3D4-347A-4F60-9FC1-0F091C8B4960}](https://github.com/user-attachments/assets/f359331f-4370-4e70-8205-f59fd83e7815)
 
-## Task #2 - You are required to redo the PsExec task
+At this point, I realized that **promiscuous mode** would allow **ubuntu-lan** to see traffic between other hosts on the same network, such as **kali01** and **wks1**. I could have simply repeated the last step (Hydra) from the Sliver C2 part 2 lab on **kali01**. There was no need to redo the Hydra installation on **ubuntu-lan** but it is done anyway so I will simply proceed. But I will complete the next tasks using **kali01** and **wks01**.
 
+## Task #2 - You are required to redo the PsExec task
 
