@@ -620,3 +620,31 @@ I identified two .exe files downloaded (using SMB):
 
 ## Deliverable #6.2 – Find a way to apply filters based on smb and find which null session connection was attempted to a domain not an IP address.
 
+After doing some reasearch, I found that ```smb_mapping.log```contains mappings between SMB shares and associated domain names, so this is what I need to be querying.
+
+These two connections seem to indicate that they are SMB "null session" because of the "null" service field, being port 445 (SMB) and including a domain path (dynatuning.com)
+
+![image](https://github.com/user-attachments/assets/08f91695-f2f9-4e40-bdb9-c1746cdb4c84)
+
+If we search the other logs for connections matching these uids, we can extract more details
+
+![image](https://github.com/user-attachments/assets/690d51ad-0c9c-4c7c-833e-da134d7ccc0f)
+
+![image](https://github.com/user-attachments/assets/529b33b9-1115-44ba-ad8f-980c95ca5942)
+
+## Deliverable #6.3 – Find a way to apply filters based on http and find all the files that were downloaded and had the user-agent “WinHTTP loader/1.0”.
+
+This was easier. I just needed to set the _path to "http" and search for entries where the user agent was equal to "WinHTTP loader/1.0"
+
+![image](https://github.com/user-attachments/assets/db297b2b-c1cd-45aa-8130-b424af0ca7e1)
+
+This query shows the download of two files from the IP 92.53.67.105
+
+* toler.png
+* table.png
+
+![image](https://github.com/user-attachments/assets/03d4dd89-08b7-427a-a9d2-e598026095f8)
+
+# Part #7 - Reflection
+
+This was the second most challenging lab yet. Zeek is certainly a very powerful tool, but has a steep learning curve. I did research online to learn about the different types of Zeek ```.log```s In the process of trying to read the log files, I learned about some different ways of displaying dense text in the Linux CLI, especially the ```column``` utility, which helped me better format the raw data for easier analysis. I also came across various commands and options for filtering and parsing logs efficiently, such as using grep, awk, and cut to extract relevant data from the logs. Zui was challenging at first because I did not know how to write queries for it, but after reading some online guides, I figured out how to write rudimentary queries to find specific packets I was looking for. I definitely see why it is more useful than reading through the ```.log``` files manually.
