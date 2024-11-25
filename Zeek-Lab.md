@@ -586,7 +586,7 @@ We can even see the reponse code (200 OK)
 
 # Part 6 - Traffic Analysis using Zui
 
-In this part, we will be using **Zui** to analyze some pcap files to search for malicious traffic.
+In this part, we will be using **Zui** a GUI-based tool for Zeek to analyze some pcap files to search for malicious traffic.
 
 I was having some issues with slow connectivity to vcenter from my host PC, so I decided to complete this section on my host PC.
 
