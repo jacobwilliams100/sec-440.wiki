@@ -16,7 +16,7 @@ Under your domain in the left panel, create a **new Organizational Unit** called
 
 ![image](https://github.com/user-attachments/assets/734e7e3b-8597-4e36-997e-b9139c1a22ae)
 
-Now switch to **Active Directory Users and Computers** and move your normal domain user (jake.williams in my case) and the **WKS01** computer in the AppLocker OU
+Now switch to **Active Directory Users and Computers** and move your normal domain user (jake in my case) and the **WKS01** computer in the AppLocker OU
 
 ![image](https://github.com/user-attachments/assets/8f49179e-8ad7-476f-a41e-1d91f99a5590)
 
@@ -31,4 +31,73 @@ We will call it **Applocker**
 Rclick AppLocker GPO -> Edit
 
 ![image](https://github.com/user-attachments/assets/f1df9ef6-3b2f-4f80-b295-ecdf48e824ab)
+Then go to **Computer Configuration->Policies->Windows Settings->Security Settings->Application Control Policies->AppLocker->Executable Rules->Rclick->Create Default Rules**
+
+![image](https://github.com/user-attachments/assets/874fe166-dce5-491c-9c81-9f1d0a4c867b)
+
+Now **Rclick->Create New Rule**
+
+![image](https://github.com/user-attachments/assets/659cea71-2666-43bb-9010-1fe4b8843d77)
+
+On the second page, select **Deny**
+
+![image](https://github.com/user-attachments/assets/350fcf46-6db2-446a-9163-3c2196bd9186)
+
+Leave the Conditions page as-is, on **Publisher**
+
+![image](https://github.com/user-attachments/assets/9c501850-93c7-4795-b8f4-c862424a8db6)
+
+On the **Publisher** page, set **Putty.exe** in the **Downloads** folder as the Reference.
+
+If you don't have it, download it from chiark.greenend.org.uk/~sgtatham/putty/latest.html
+
+![image](https://github.com/user-attachments/assets/506ab2f4-9d80-45dd-90d0-2decb1410d3e)
+
+![image](https://github.com/user-attachments/assets/7caf4d07-7c7f-4ef4-aebc-b56665547b6e)
+
+We need to designate an **exception** as well. We will use **Internet Explorer** (published by Microsoft).
+
+![image](https://github.com/user-attachments/assets/6abd7895-939c-45d7-89c4-97da3af2a67a)
+
+Name it "Block EXEs" and click Create
+
+![image](https://github.com/user-attachments/assets/3fd7e8eb-f10f-47c3-aa6d-eda1411488fc)
+
+## Deliverable #1: Submit a screenshot showing your default rules and the deny .EXE rule added, as seen in the screenshot below:
+
+![image](https://github.com/user-attachments/assets/beaa13c9-75ee-461e-aeff-8b3ee7de0edb)
+
+Now, in the left panel, click "AppLocker" and then "Configure rule enforcement"
+
+![image](https://github.com/user-attachments/assets/ddb4d9d9-434e-4977-bf38-9517efa3fc86)
+
+Check the box for "Configured" at the top, and click "OK"
+
+![image](https://github.com/user-attachments/assets/256f6518-ab19-44e5-919d-f0e775a1cacf)
+
+Lastly, make sure to Enforce the new GPO
+
+![image](https://github.com/user-attachments/assets/2784312a-04f8-4a32-9fe9-e9e9ad50a69a)
+
+You can now exit Group Policy Editor
+
+# Part #2 - Enable Application Identity Service
+
+Still in Server Manager, go to **Tools->Services**
+
+and start the **Application Identity** Service
+
+![image](https://github.com/user-attachments/assets/6af98554-ee36-4810-8ab6-ce96b588c05f)
+
+It should be working now. Switch over to **wks01** and log in as your named domain user (jake)
+
+open a command prompt and run ```gpupdate /force```
+
+![image](https://github.com/user-attachments/assets/b7e58622-5fcd-4c6e-9d35-6e83bd0cf706)
+
+Try downloading from https://notepad-plus-plus.org/downloads/v7.8.8/
+
+![image](https://github.com/user-attachments/assets/b77b8cc8-d6cf-4e7d-8d71-3ab894dd363b)
+
+Then try running the installer
 
