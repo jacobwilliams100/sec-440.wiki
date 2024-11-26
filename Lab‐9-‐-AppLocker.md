@@ -125,13 +125,11 @@ On **Conditions** select **Path**
 
 ![image](https://github.com/user-attachments/assets/c64cdb0d-9063-4d49-b39c-0aa267adf21f)
 
-and on **Path** screen, enter ```C:\Users\jake\Downloads\```
+and on **Path** screen, enter ```C:\Users\*\Downloads\```
 
 ![image](https://github.com/user-attachments/assets/378ed01c-2d35-4fec-b1a5-9d3187c78161)
 
-And on **Exceptions** we will create one at ```C:\Users\jake\Documents\```
-
-![image](https://github.com/user-attachments/assets/365eec69-8fca-45c2-9756-0bf6f0aef5c7)
+We don't need Exceptions.
 
 and name it **Block Downloads** and hit **Create**
 
