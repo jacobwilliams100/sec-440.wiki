@@ -79,6 +79,12 @@ Lastly, make sure to Enforce the new GPO
 
 ![image](https://github.com/user-attachments/assets/2784312a-04f8-4a32-9fe9-e9e9ad50a69a)
 
+Last thing before you leave **Group Policy Management Editor** - Go to **Computer Configuration->Policies->Windows Settings->Security Settings->System Services,** right click **Application Identity**, **Properties** and select **Automatic** and **Apply**
+
+![image](https://github.com/user-attachments/assets/36f1f7f6-766c-47be-9b55-c6866603476b)
+
+![image](https://github.com/user-attachments/assets/a111e530-339b-40e0-a27f-a4cb21562c77)
+
 You can now exit Group Policy Editor
 
 # Part #2 - Enable Application Identity Service
@@ -100,4 +106,32 @@ Try downloading from https://notepad-plus-plus.org/downloads/v7.8.8/
 ![image](https://github.com/user-attachments/assets/b77b8cc8-d6cf-4e7d-8d71-3ab894dd363b)
 
 Then try running the installer
+
+## Deliverable #2: Submit a screenshot showing your test of installing Notepad++ being blocked on your Windows client.
+
+![image](https://github.com/user-attachments/assets/f52d7413-ca92-4a45-8159-e4e3927b133a)
+
+## Deliverable #3: Create a rule that will block all applications running from a certain path (e.g. C:\Users\<user>\Downloads\). Provide the screenshots for the work done and tested on your Windows client.
+
+We do this by going back onto **AD01,** going back to **Applocker Executable Rules** and creating a new **Executable Rule**
+
+On **Permissions** select **Deny**
+
+![image](https://github.com/user-attachments/assets/1caf080c-9e19-494c-b03c-d69cf4513b38)
+
+On **Conditions** select **Path**
+
+![image](https://github.com/user-attachments/assets/c64cdb0d-9063-4d49-b39c-0aa267adf21f)
+
+and on **Path** screen, enter ```C:\Users\jake\Downloads\```
+
+![image](https://github.com/user-attachments/assets/378ed01c-2d35-4fec-b1a5-9d3187c78161)
+
+And on **Exceptions** we will create one at ```C:\Users\jake\Documents\```
+
+![image](https://github.com/user-attachments/assets/365eec69-8fca-45c2-9756-0bf6f0aef5c7)
+
+and name it **Block Downloads** and hit **Create**
+
+![image](https://github.com/user-attachments/assets/92b3c5c6-ef6b-4489-a696-a3de66c76aef)
 
