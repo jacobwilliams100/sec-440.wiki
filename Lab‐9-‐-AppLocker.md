@@ -111,6 +111,8 @@ Then try running the installer
 
 ![image](https://github.com/user-attachments/assets/f52d7413-ca92-4a45-8159-e4e3927b133a)
 
+At this point I encountered some unusual issues with GPO blocking normal actions on wks1 like using the start menu, and blocking the execution of any program no matter the location, even after I disabled the rules. So I ended up rolling back to snapshot and doing most of the lab again.
+
 ## Deliverable #3: Create a rule that will block all applications running from a certain path (e.g. C:\Users\<user>\Downloads\). Provide the screenshots for the work done and tested on your Windows client.
 
 We do this by going back onto **AD01,** going back to **Applocker Executable Rules** and creating a new **Executable Rule**
