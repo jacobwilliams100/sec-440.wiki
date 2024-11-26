@@ -115,23 +115,47 @@ At this point I encountered some unusual issues with GPO blocking normal actions
 
 ## Deliverable #3: Create a rule that will block all applications running from a certain path (e.g. C:\Users\<user>\Downloads\). Provide the screenshots for the work done and tested on your Windows client.
 
-We do this by going back onto **AD01,** going back to **Applocker Executable Rules** and creating a new **Executable Rule**
+This took me a long time to figure out.
 
-On **Permissions** select **Deny**
+Go back to **Group Policy Management Editor->...->Applocker->Executable Rules**
 
-![image](https://github.com/user-attachments/assets/1caf080c-9e19-494c-b03c-d69cf4513b38)
+Since Applocker applies an implicite **Deny All**, we must first create an **Allow All** rule to make sure the rule doesn't affect executables outside downloads.
 
-On **Conditions** select **Path**
+![image](https://github.com/user-attachments/assets/b72a0abe-2072-4a44-99e8-9eefe0a6885d)
 
-![image](https://github.com/user-attachments/assets/c64cdb0d-9063-4d49-b39c-0aa267adf21f)
+![image](https://github.com/user-attachments/assets/63cbbc14-8188-4a5d-a59a-cedbb3cf4437)
 
-and on **Path** screen, enter ```C:\Users\*\Downloads\```
+THEN we can create a **Deny** Rule for the path ```%OSDRIVE%\Users\*\Downloads\*```
 
-![image](https://github.com/user-attachments/assets/378ed01c-2d35-4fec-b1a5-9d3187c78161)
+The ```*``` represents **wildcard** meaning anything can be in that space. Therefore, we are blocking execution from the Downloads folder for **all users**.
 
-We don't need Exceptions.
+![image](https://github.com/user-attachments/assets/ca90d466-a641-48f3-88e5-3990afc973ac)
 
-and name it **Block Downloads** and hit **Create**
+Then we must make some other tweaks to keep the rest of the system working properly.
 
-![image](https://github.com/user-attachments/assets/92b3c5c6-ef6b-4489-a696-a3de66c76aef)
+Go to each of the other applocker Folders (Windows Installer Rules, Packaged app Rules, etc) and **Create Default Rules** for those too.
+
+![image](https://github.com/user-attachments/assets/d1da7b4d-30c2-4184-b820-7b069988b30b)
+
+Then go back to **AppLocker** and **Configure Role enforcement**. Enable the Enforcement of all types of rules
+
+![image](https://github.com/user-attachments/assets/d58337ed-8f67-471a-8be1-b5b335cdd9ab)
+
+Make sure Application identity services is running on both **AD01** and **WKS1**
+
+![image](https://github.com/user-attachments/assets/8e99aa10-656d-4e9e-a3bf-cb466cf7825b)
+
+Then on **WKS1** use an **Administrator Command Prompt** to run ```gpupdate /force``` again
+
+![image](https://github.com/user-attachments/assets/5657ea31-ec84-4996-8a11-9a9a97a3f333)
+
+Now it should be working. Running an exe from **Downloads** will result in this screen:
+
+![image](https://github.com/user-attachments/assets/f97685ea-b6d7-45a2-961b-b990e3602d37)
+
+However, running it from a different directory such as Documents should be allowed (but possibly require elevation depending on your settings)
+
+![image](https://github.com/user-attachments/assets/cb4f44d5-376f-494a-a69e-8d0e735e3d6f)
+
+## Deliverable #4: Create a rule that will block an application from running based on its hash value. Provide the screenshots for the work done and tested on your Windows client.
 
