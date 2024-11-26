@@ -159,3 +159,28 @@ However, running it from a different directory such as Documents should be allow
 
 ## Deliverable #4: Create a rule that will block an application from running based on its hash value. Provide the screenshots for the work done and tested on your Windows client.
 
+Let's say that due to company policy, we do not want users to run version **4.6** of **Rufus** (a utility for creating bootable USB drives)
+
+On **AD01** we will go back into **Group Policy Management Editor** and we will create a **New Execution Rule** based on **Hash** and select **rufus-4.6p.exe**
+
+![image](https://github.com/user-attachments/assets/8545f28d-a9d2-4da9-85b1-5adacdc3fcdc)
+
+![image](https://github.com/user-attachments/assets/2c63baaf-794b-476a-ad1b-9d7dacbf006a)
+
+Now, back on **WKS1**, force a group policy update again
+
+![image](https://github.com/user-attachments/assets/b2cd4c64-c5e2-4546-bcf9-38b983d5c7f7)
+
+Now, if we try to run **Rufus-4.6p** it will outright deny it
+
+![image](https://github.com/user-attachments/assets/476d1aab-45dc-4272-857c-edf603552f18)
+
+However, if we try to run a different version such as **Rufus-4.5p** it will allow it (but may require elevation depending on settings)
+
+![image](https://github.com/user-attachments/assets/8039587f-3b42-4bba-be2c-b051af98b035)
+
+![image](https://github.com/user-attachments/assets/4b4add0d-ab41-4097-b1a0-3df4acd0e58b)
+
+# Part #3 – Reflection
+
+This lab was much more challenging than I thought it would be. The initial setup seemed to work as expected, however, starting in deliverbale 2, I began encountering unexpected issues, such as Applocker blocking executables in almost my entire system. I could not even open the start menu on **WKS01**. It took me a long time to realize that AppLocker would apply a **"Deny All"** rule by default, and if I only wanted to block a few things, then I needed to create an "Allow all" rule first, as the default rules only cover a few directories. I wish that it had been easier to find documentation on effective AppLocker policy and best practices, maybe it is something I will write about in the future. Through troubleshooting and figuring out how to configure AppLocker, I certainly learned a lot about Windows Group Policy, which I have not worked with as much as I would like. Despite all of the difficulties, I definitely enjoyed the challenge.
