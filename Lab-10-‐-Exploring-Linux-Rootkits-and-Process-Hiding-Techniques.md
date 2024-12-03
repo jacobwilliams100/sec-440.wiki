@@ -1,1 +1,29 @@
-I am working on this.
+I am competing this lab on **ubuntu-lan**
+
+# Part #1 - Installing and Using Apache-rootkit
+
+Start by updating the system and installing apache with:
+
+```sudo apt update``` 
+
+and
+
+```sudo apt install apache2 apache2-dev apache2-utils ncat```
+
+![{8C7722E1-7F27-4405-A599-F65D080F7041}](https://github.com/user-attachments/assets/fa5d6cd4-af6b-477e-9ecb-bde73ee7ef54)
+
+and navigate to the /tmp directory with ```cd /tmp```
+
+![{684C3062-EBF7-460C-B980-9B74264D79E7}](https://github.com/user-attachments/assets/5d30267d-72d3-4113-95fb-7dd2bb433231)
+
+Now download the Apache-rootkit code with:
+
+```wget -c https://github.com/vxunderground/MalwareSourceCode/blob/main/Linux/Rootkits/Rootkit.Linux.Apache-rootkit.7z```
+
+![{510877B5-5932-4954-B861-3208419D74B3}](https://github.com/user-attachments/assets/2a835125-d9f8-4231-91aa-df1979f7ae40)
+
+Now extract the rootkit using 7z:
+
+```7z e Rootkit.Linux.Apache-rootkit.7z```
+
+(install 7 with ```sudo apt install p7zip-full``` if you don't have it already)
