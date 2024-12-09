@@ -94,4 +94,20 @@ To make this easier, I started a capture, and repeated these steps.
 
 ## Deliverable #3: Submit screenshot(s) with explanations on how you detected the activity above using Zeek.
 
-Since the 
+Since the ```curl``` command uses HTTP, it is safe to assume that this will create some HTTP traffic for us to analyze, so we will look in ```http.log``` first with ```cat http.log | column -t | less -S```
+
+As with the previous labs, the columns are offset one to the right, but as of right now, this is the cleanest way I have found to view entire Zeek logs.
+
+In ```http.log``` we find the connection that kali (10.0.5.110) made to xubuntu (10.0.5.6)
+
+We also see that it connected using the uri string ```/auth?c=bin/sh|``` which we used to open that shell earlier
+
+![image](https://github.com/user-attachments/assets/d51d1a05-bf50-4ef1-b7e1-a01040f9eaf5)
+
+We can also see that it used ncat, and opened a bash shell
+
+![image](https://github.com/user-attachments/assets/25cdca25-249f-4a39-9fbd-22a00743f807)
+
+We can find a little bit about the connection in ```conn.log``` as well, check it with ```cat conn.log | column -t | less -S```
+
+![image](https://github.com/user-attachments/assets/eef413b6-ccd7-4c91-a14c-bd634df049e8)
