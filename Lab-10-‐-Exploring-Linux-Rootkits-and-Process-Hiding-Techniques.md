@@ -16,14 +16,26 @@ and navigate to the /tmp directory with ```cd /tmp```
 
 ![{684C3062-EBF7-460C-B980-9B74264D79E7}](https://github.com/user-attachments/assets/5d30267d-72d3-4113-95fb-7dd2bb433231)
 
-Now download the Apache-rootkit code with:
+Now download the Apache-rootkit code manually by using firefox to visit https://github.com/vxunderground/MalwareSourceCode/blob/main/Linux/Rootkits/Rootkit.Linux.Apache-rootkit.7z and downloading it
 
-```wget -c https://github.com/vxunderground/MalwareSourceCode/blob/main/Linux/Rootkits/Rootkit.Linux.Apache-rootkit.7z```
+![image](https://github.com/user-attachments/assets/ace61ee3-c6ce-4e15-820e-00b3e608289a)
 
-![{510877B5-5932-4954-B861-3208419D74B3}](https://github.com/user-attachments/assets/2a835125-d9f8-4231-91aa-df1979f7ae40)
+Move it to /tmp/
 
-Now extract the rootkit using 7z:
+and extract the rootkit using 7z:
 
-```7z e Rootkit.Linux.Apache-rootkit.7z```
+```sudo 7z e Rootkit.Linux.Apache-rootkit.7z```
 
 (install 7 with ```sudo apt install p7zip-full``` if you don't have it already)
+
+![image](https://github.com/user-attachments/assets/2de0a15b-801c-4f65-a58a-2f90de849b6e)
+
+Switch to root with ```sudo -i``` then change to the ```Apache-rootkit``` with ```cd /tmp/Apache-rootkit```
+
+![image](https://github.com/user-attachments/assets/23134475-5133-438c-90b8-c0bd7af865c0)
+
+Then edit ```/etc/apache2/apache.conf``` and add these lines:
+
+![image](https://github.com/user-attachments/assets/85d1047f-4f38-431e-b863-f876ce610346)
+
+save and quit, restart apache
