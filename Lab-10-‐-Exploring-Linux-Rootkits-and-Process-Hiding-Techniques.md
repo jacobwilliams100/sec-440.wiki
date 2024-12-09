@@ -111,3 +111,7 @@ We can also see that it used ncat, and opened a bash shell
 We can find a little bit about the connection in ```conn.log``` as well, check it with ```cat conn.log | column -t | less -S```
 
 ![image](https://github.com/user-attachments/assets/eef413b6-ccd7-4c91-a14c-bd634df049e8)
+
+# Part #4 - Installing and Using PANIX for Persistence
+
+Back on the Ubuntu VM, 
