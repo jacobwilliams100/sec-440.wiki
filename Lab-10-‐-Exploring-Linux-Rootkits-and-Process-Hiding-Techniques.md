@@ -86,4 +86,12 @@ Use your Zeek instance to find the malicious communications that were done in th
 
 To make this easier, I started a capture, and repeated these steps.
 
+![image](https://github.com/user-attachments/assets/307bae65-88e9-48ad-bc80-2a3fe320485e)
 
+![image](https://github.com/user-attachments/assets/674b1742-6383-45f4-9bd6-8dde926cc74a)
+
+![image](https://github.com/user-attachments/assets/b4905a48-4a5e-41dd-8322-61e14762382c)
+
+## Deliverable #3: Submit screenshot(s) with explanations on how you detected the activity above using Zeek.
+
+Since the 
