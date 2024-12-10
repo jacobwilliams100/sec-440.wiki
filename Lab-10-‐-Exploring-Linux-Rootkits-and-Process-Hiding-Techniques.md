@@ -198,3 +198,14 @@ We do ```ls -l``` to give some details from each of these files
 
 File descriptor 4 contains the text 'socket:[463960]' which is also the inode number listed for the ncat process in ```/proc/net/tcp```.
 
+## Deliverable #8: Explain your findings.
+
+As I stated: I searched for **4444** in hex, which is **115C**. There was a line in ```/proc/net/tcp``` that matched this port value. That line also included an **inode** value of **463960**. I already knew the PID (**15546**). Then I just had to go to ```/proc/15546/fd``` and running ```ls -l``` to find which file descriptor contained a matching inode (**463960**). This lead me to **file descriptor 4**. So the full path to the ncat's file descriptor is ```/proc/15546/fd/4
+
+We can gain a bit more information about this file descriptor with ```stat```
+
+![image](https://github.com/user-attachments/assets/64064e5c-41a9-4b75-9bbc-7f31d96c8e25)
+
+# Part #7 – Reflection
+
+I rarely see Linux malware discussed, and while it may not be quite as common as Windows malware, it is definitely an issue, specifically in targeted attacks like the one we simulated here. I had no idea it was so easy to hide processes in a normal Linux environment, and the challenge it introduces when trying to eliminate a persistent threat. This lab was pretty easy until step 6, which was kind of challenging but eventually I figured it out by using some web resources and searching for patterns in the ```/proc/net/tcp``` file. It was kind of like a fun puzzle. I also ran into an issue unzipping the rootkit folder in step 1, but I resolved that by just downloading it manually using firefox instead of ```wget```. I feel that I now have a basic understanding on hiding and finding processes in a Linux environment. I will definitely be using the ```unhide``` application in the future.
