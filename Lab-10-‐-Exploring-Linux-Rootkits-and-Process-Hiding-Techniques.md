@@ -158,3 +158,16 @@ Then if we run the netstat command again, we can see that the process is now hid
 
 Now we will go over methods of finding hidden processes
 
+First let’s try out the **unhide** tool. 
+
+First install it with ```sudo apt install unhide```
+
+Then run it with ```sudo unhide proc```
+
+It managed to find the hidden pid!
+
+** Deliverable #6: Submit a screenshot proving unhide was able to find your hidden processes.
+
+![image](https://github.com/user-attachments/assets/8ee89971-698f-4eb1-9b43-38cf77e46be2)
+
+Now we will try /proc instead. To check all the processes that have a listening socket. To do this, run ```sudo cat /proc/net/tcp```
