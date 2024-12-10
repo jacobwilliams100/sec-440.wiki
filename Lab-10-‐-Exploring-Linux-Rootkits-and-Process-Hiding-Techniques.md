@@ -166,8 +166,12 @@ Then run it with ```sudo unhide proc```
 
 It managed to find the hidden pid!
 
-** Deliverable #6: Submit a screenshot proving unhide was able to find your hidden processes.
+## Deliverable #6: Submit a screenshot proving unhide was able to find your hidden processes.
 
 ![image](https://github.com/user-attachments/assets/8ee89971-698f-4eb1-9b43-38cf77e46be2)
 
 Now we will try /proc instead. To check all the processes that have a listening socket. To do this, run ```sudo cat /proc/net/tcp```
+
+![image](https://github.com/user-attachments/assets/35a82090-819b-49dd-b76c-69ce92360631)
+
+This seemed pretty hard to read at first, until I realized that they were all hex values.  I 
