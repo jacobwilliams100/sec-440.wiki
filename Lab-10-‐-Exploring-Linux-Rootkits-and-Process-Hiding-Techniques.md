@@ -174,4 +174,27 @@ Now we will try /proc instead. To check all the processes that have a listening 
 
 ![image](https://github.com/user-attachments/assets/35a82090-819b-49dd-b76c-69ce92360631)
 
-This seemed pretty hard to read at first, until I realized that they were all hex values.  I 
+This seemed pretty hard to read at first, until I realized that they were all hex values. Based on setting up the ncat earlier, we know it is running on **port 4444**. Converting 4444 to hex results in **115C**
+
+![image](https://github.com/user-attachments/assets/c6460ecd-442a-411b-91e2-e71fa8680f88)
+
+There is a line in ```/proc/net/tcp``` that has this number, and based on the context (being a smaller string after "local address") we can tell that it is a port, meaning that it matches this line. 
+
+![image](https://github.com/user-attachments/assets/d903bad8-d799-469f-9308-e67b16422f0a)
+
+This means that the **inode** value is **463960**.
+
+From using ```unhide``` we already know the **pid** is **15546**
+
+So we will navigate to /proc/15546/fd, and we find 4 files here
+
+![image](https://github.com/user-attachments/assets/9cbd4e7f-c255-4154-82c2-c4dea09e003d)
+
+We do ```ls -l``` to give some details from each of these files
+
+## Deliverable #7: Submit a screenshot highlighting the inode # of the socket of interest.
+
+![image](https://github.com/user-attachments/assets/43ff5057-3534-4afc-8229-b4373d8c8fe9)
+
+File descriptor 4 contains the text 'socket:[463960]' which is also the inode number listed for the ncat process in ```/proc/net/tcp```.
+
